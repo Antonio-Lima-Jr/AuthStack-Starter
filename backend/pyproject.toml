@@ -1,21 +1,23 @@
 [project]
-name = "pdv-distribuidora-backend"
+name = "pdv-backend"
 version = "0.1.0"
-description = "Backend FastAPI local-first para o PDV Distribuidora de Bebidas."
+description = "Backend FastAPI local-first para PDV Distribuidora"
 requires-python = ">=3.12"
 dependencies = [
   "alembic",
-  "debugpy",
   "fastapi",
+  "httpx",
   "psycopg[binary]",
   "pydantic",
   "pydantic-settings",
+  "python-multipart",
   "sqlalchemy",
   "uvicorn[standard]",
 ]
 
 [project.optional-dependencies]
 dev = [
+  "debugpy",
   "httpx",
   "mypy",
   "pytest",
@@ -24,7 +26,7 @@ dev = [
 ]
 
 [tool.ruff]
-line-length = 100
+line-length = 88
 target-version = "py312"
 
 [tool.ruff.lint]

@@ -21,26 +21,26 @@ Não implementar nesta spec:
 
 ### Task 01 — Configurar `pyproject.toml`
 
-- [ ] Garantir que `backend/pyproject.toml` existe.
-- [ ] Ajustar nome e descrição do projeto conforme a Spec 03.
-- [ ] Manter `requires-python = ">=3.12"`.
-- [ ] Declarar dependência `fastapi`.
-- [ ] Declarar dependência `uvicorn[standard]`.
-- [ ] Declarar dependência `pydantic`.
-- [ ] Declarar dependência `pydantic-settings`.
-- [ ] Declarar dependência `sqlalchemy`.
-- [ ] Declarar dependência `psycopg[binary]`.
-- [ ] Declarar dependência `alembic`.
-- [ ] Declarar dependência `httpx` quando necessária para testes/cliente HTTP.
-- [ ] Declarar dependência `python-multipart`.
-- [ ] Declarar dependências de desenvolvimento `pytest` e `pytest-asyncio`.
-- [ ] Declarar dependências de desenvolvimento `ruff` e `mypy`.
-- [ ] Declarar dependência de desenvolvimento `debugpy`.
-- [ ] Configurar `tool.pytest.ini_options` com `testpaths = ["tests"]`.
-- [ ] Configurar `pythonpath = ["."]` para os testes encontrarem `app`.
-- [ ] Configurar `tool.ruff` para Python 3.12.
-- [ ] Manter configuração de `mypy` compatível com o estado inicial do backend.
-- [ ] Confirmar que as dependências instalam no container do backend.
+- [x] Garantir que `backend/pyproject.toml` existe.
+- [x] Ajustar nome e descrição do projeto conforme a Spec 03.
+- [x] Manter `requires-python = ">=3.12"`.
+- [x] Declarar dependência `fastapi`.
+- [x] Declarar dependência `uvicorn[standard]`.
+- [x] Declarar dependência `pydantic`.
+- [x] Declarar dependência `pydantic-settings`.
+- [x] Declarar dependência `sqlalchemy`.
+- [x] Declarar dependência `psycopg[binary]`.
+- [x] Declarar dependência `alembic`.
+- [x] Declarar dependência `httpx` quando necessária para testes/cliente HTTP.
+- [x] Declarar dependência `python-multipart`.
+- [x] Declarar dependências de desenvolvimento `pytest` e `pytest-asyncio`.
+- [x] Declarar dependências de desenvolvimento `ruff` e `mypy`.
+- [x] Declarar dependência de desenvolvimento `debugpy`.
+- [x] Configurar `tool.pytest.ini_options` com `testpaths = ["tests"]`.
+- [x] Configurar `pythonpath = ["."]` para os testes encontrarem `app`.
+- [x] Configurar `tool.ruff` para Python 3.12.
+- [x] Manter configuração de `mypy` compatível com o estado inicial do backend.
+- [x] Confirmar que as dependências instalam no container do backend.
 
 ### Task 02 — Implementar `backend/app/core/config.py`
 
