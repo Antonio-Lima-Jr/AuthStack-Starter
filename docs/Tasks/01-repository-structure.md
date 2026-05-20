@@ -83,22 +83,22 @@ Esta etapa cria estrutura, arquivos de base e placeholders. Ela não deve implem
 
 ### 4. Frontend
 
-- [ ] Criar `frontend/README.md`.
-- [ ] Criar `frontend/src/app/core/`.
-- [ ] Criar `frontend/src/app/core/auth/`.
-- [ ] Criar `frontend/src/app/core/guards/`.
-- [ ] Criar `frontend/src/app/core/interceptors/`.
-- [ ] Criar `frontend/src/app/core/services/`.
-- [ ] Criar `frontend/src/app/core/layout/`.
-- [ ] Criar `frontend/src/app/shared/components/`.
-- [ ] Criar `frontend/src/app/shared/pipes/`.
-- [ ] Criar `frontend/src/app/shared/directives/`.
-- [ ] Criar `frontend/src/app/shared/models/`.
-- [ ] Criar `frontend/src/app/modules/`.
-- [ ] Criar módulos frontend previstos: `login`, `dashboard`, `pdv`, `products`, `inventory`, `cash-register`, `sales`, `payments`, `delivery`, `customers`, `containers`, `users`, `roles`, `settings` e `reports`.
-- [ ] Criar `frontend/src/app/app.routes.ts`.
-- [ ] Criar `frontend/src/app/app.config.ts`.
-- [ ] Deixar claro nos placeholders que o frontend chama o backend e não acessa Keycloak diretamente.
+- [x] Criar `frontend/README.md`.
+- [x] Criar `frontend/src/app/core/`.
+- [x] Criar `frontend/src/app/core/auth/`.
+- [x] Criar `frontend/src/app/core/guards/`.
+- [x] Criar `frontend/src/app/core/interceptors/`.
+- [x] Criar `frontend/src/app/core/services/`.
+- [x] Criar `frontend/src/app/core/layout/`.
+- [x] Criar `frontend/src/app/shared/components/`.
+- [x] Criar `frontend/src/app/shared/pipes/`.
+- [x] Criar `frontend/src/app/shared/directives/`.
+- [x] Criar `frontend/src/app/shared/models/`.
+- [x] Criar `frontend/src/app/modules/`.
+- [x] Criar módulos frontend previstos: `login`, `dashboard`, `pdv`, `products`, `inventory`, `cash-register`, `sales`, `payments`, `delivery`, `customers`, `containers`, `users`, `roles`, `settings` e `reports`.
+- [x] Criar `frontend/src/app/app.routes.ts`.
+- [x] Criar `frontend/src/app/app.config.ts`.
+- [x] Deixar claro nos placeholders que o frontend chama o backend e não acessa Keycloak diretamente.
 
 ### 5. Nginx
 

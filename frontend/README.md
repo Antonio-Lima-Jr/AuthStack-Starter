@@ -1,59 +1,41 @@
 # Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.11.
+Frontend Angular do PDV Distribuidora de Bebidas.
 
-## Development server
+Este app deve ser responsivo, rápido para operação de caixa e integrado apenas
+ao backend FastAPI. O fluxo de autenticação do projeto é sempre:
 
-To start a local development server, run:
-
-```bash
-ng serve
+```text
+Angular -> FastAPI -> Keycloak
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+O frontend nunca deve chamar Keycloak diretamente, não deve armazenar tokens
+sensíveis em `localStorage` e não deve conter autorização sensível como fonte da
+verdade. Permissões podem orientar a interface, mas toda validação real acontece
+no backend.
 
-## Code scaffolding
+## Stack
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Angular 21
+- Standalone components por padrão
+- SCSS
+- Vitest para testes unitários
 
-```bash
-ng generate component component-name
-```
+## Organização
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- `src/app/core/`: autenticação via backend, guards, interceptors, services globais e layout.
+- `src/app/shared/`: componentes, pipes, diretivas e modelos reutilizáveis.
+- `src/app/modules/`: features de negócio do PDV.
+- `src/app/app.routes.ts`: rotas da aplicação, preferencialmente com lazy loading.
+- `src/app/app.config.ts`: providers globais da aplicação.
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Comandos
 
 ```bash
-ng test
+npm start
+npm run start:host
+npm run build
+npm test
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Não há script de lint configurado nesta etapa.
