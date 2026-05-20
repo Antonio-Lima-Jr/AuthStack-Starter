@@ -129,19 +129,19 @@ Esta etapa cria estrutura, arquivos de base e placeholders. Ela não deve implem
 
 ### 7. Scripts
 
-- [ ] Criar `scripts/README.md`.
-- [ ] Criar `scripts/dev/start.sh`.
-- [ ] Criar `scripts/dev/start-debug.sh`.
-- [ ] Criar `scripts/dev/stop.sh`.
-- [ ] Criar `scripts/dev/logs.sh`.
-- [ ] Criar `scripts/dev/reset-local.sh`.
-- [ ] Criar `scripts/db/migrate.sh`.
-- [ ] Criar `scripts/db/seed.sh`.
-- [ ] Criar `scripts/backup/backup-local.sh`.
-- [ ] Criar `scripts/backup/restore-local.sh`.
-- [ ] Garantir que todos os scripts tenham `#!/usr/bin/env bash`.
-- [ ] Garantir que todos os scripts tenham `set -e`.
-- [ ] Garantir que os scripts de desenvolvimento apontem para a pasta `docker/`.
+- [x] Criar `scripts/README.md`.
+- [x] Criar `scripts/dev/start.sh`.
+- [x] Criar `scripts/dev/start-debug.sh`.
+- [x] Criar `scripts/dev/stop.sh`.
+- [x] Criar `scripts/dev/logs.sh`.
+- [x] Criar `scripts/dev/reset-local.sh`.
+- [x] Criar `scripts/db/migrate.sh`.
+- [x] Criar `scripts/db/seed.sh`.
+- [x] Criar `scripts/backup/backup-local.sh`.
+- [x] Criar `scripts/backup/restore-local.sh`.
+- [x] Garantir que todos os scripts tenham `#!/usr/bin/env bash`.
+- [x] Garantir que todos os scripts tenham `set -e`.
+- [x] Garantir que os scripts de desenvolvimento apontem para a pasta `docker/`.
 
 ### 8. Storage local
 
