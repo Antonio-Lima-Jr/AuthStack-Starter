@@ -145,12 +145,12 @@ Esta etapa cria estrutura, arquivos de base e placeholders. Ela não deve implem
 
 ### 8. Storage local
 
-- [ ] Criar `storage/README.md`.
-- [ ] Criar `storage/backups/.gitkeep`.
-- [ ] Criar `storage/prints/.gitkeep`.
-- [ ] Criar `storage/logs/.gitkeep`.
-- [ ] Garantir que arquivos gerados nessas pastas sejam ignorados pelo Git.
-- [ ] Garantir que os `.gitkeep` preservem as pastas versionadas.
+- [x] Criar `storage/README.md`.
+- [x] Criar `storage/backups/.gitkeep`.
+- [x] Criar `storage/prints/.gitkeep`.
+- [x] Criar `storage/logs/.gitkeep`.
+- [x] Garantir que arquivos gerados nessas pastas sejam ignorados pelo Git.
+- [x] Garantir que os `.gitkeep` preservem as pastas versionadas.
 
 ### 9. VS Code e devcontainer
 
