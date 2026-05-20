@@ -14,13 +14,13 @@ Esta etapa cria estrutura, arquivos de base e placeholders. Ela não deve implem
 
 ## Ajustes de documentação
 
-- [ ] Revisar esta task para usar checklist Markdown com `- [ ]`.
-- [ ] Alinhar esta task com a estrutura definida em `docs/specs/01-repository-structure.md`.
-- [ ] Deixar explícito que esta spec cria estrutura e placeholders, não aplicação funcional.
-- [ ] Registrar que o Compose fica em `docker/docker-compose.yml`.
-- [ ] Registrar que o `.env` real fica em `docker/.env` e não deve ser versionado.
-- [ ] Registrar que `docker/.env.example` deve ser versionado.
-- [ ] Garantir que a documentação deixe claro que o frontend não acessa Keycloak diretamente.
+- [x] Revisar esta task para usar checklist Markdown com `- [ ]`.
+- [x] Alinhar esta task com a estrutura definida em `docs/specs/01-repository-structure.md`.
+- [x] Deixar explícito que esta spec cria estrutura e placeholders, não aplicação funcional.
+- [x] Registrar que o Compose fica em `docker/docker-compose.yml`.
+- [x] Registrar que o `.env` real fica em `docker/.env` e não deve ser versionado.
+- [x] Registrar que `docker/.env.example` deve ser versionado.
+- [x] Garantir que a documentação deixe claro que o frontend não acessa Keycloak diretamente.
 
 ---
 
