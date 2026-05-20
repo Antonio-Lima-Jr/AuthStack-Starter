@@ -1204,7 +1204,7 @@ A prioridade é criar uma base sólida, modular e comercializável, sem tentar r
 Angular responsivo
         ↓
 FastAPI local
-        ↓              ↘           NGIX local
+        ↓              ↘           Nginx local
 PostgreSQL local        Keycloak local
         ↓
 Backup local
@@ -1217,4 +1217,3 @@ PostgreSQL central futuro
 ```
 
 Esta é a base acordada para o projeto PDV da distribuidora de bebidas.
-
