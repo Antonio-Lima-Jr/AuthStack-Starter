@@ -62,7 +62,7 @@ Um bom pedido para Codex deve conter:
 Exemplo:
 
 ```text
-Implemente docs/Tasks/03-backend-fastapi-base.md com base em docs/specs/03-backend-fastapi-base.md.
+Implemente Tasks/03-backend-fastapi-base.md com base em specs/03-backend-fastapi-base.md.
 
 Restrições:
 - siga AGENTS.md;
@@ -76,3 +76,29 @@ Pronto quando:
 - endpoint /health responder;
 - docker compose config não falhar.
 ```
+
+## 7. Fluxo específico para Angular
+
+Ao implementar frontend:
+
+1. Leia `docs/codex/angular.md`.
+2. Verifique `frontend/package.json`.
+3. Verifique a estrutura real de `frontend/src/app`.
+4. Identifique se a alteração pertence a:
+   - `core`;
+   - `shared`;
+   - `modules/<feature>`.
+5. Planeje componentes, services, rotas, guards/interceptors e testes.
+6. Implemente com Angular moderno:
+   - standalone;
+   - OnPush;
+   - signals;
+   - computed;
+   - inject;
+   - Reactive Forms;
+   - control flow moderno.
+7. Rode, quando existirem:
+   - `npm test`;
+   - `npm run lint`;
+   - `npm run build`.
+8. Revise com `docs/codex/angular-review.md`.

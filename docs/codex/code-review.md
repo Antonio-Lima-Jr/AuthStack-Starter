@@ -98,3 +98,19 @@ Pode virar próxima melhoria:
 - organização;
 - melhoria de UX;
 - refatoração pequena.
+
+## 9. Revisão Angular específica
+
+Para qualquer diff em `frontend/`, também use:
+
+```text
+docs/codex/angular-review.md
+```
+
+Pontos críticos:
+
+- Angular não pode chamar Keycloak diretamente.
+- Não pode haver token sensível em localStorage.
+- Não pode haver secret em environment.
+- Código novo deve preferir Angular moderno.
+- Telas do PDV devem ser rápidas, acessíveis e operáveis por teclado.

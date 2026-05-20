@@ -88,9 +88,9 @@ A aplicação deve funcionar sem internet, desde que o servidor local e a rede l
 │   ├── nginx/
 │   ├── postgres/
 │   └── keycloak/
+├── specs/
+├── Tasks/
 ├── docs/
-│   ├── specs/
-│   ├── Tasks/
 │   └── codex/
 ├── .codex/
 │   ├── config.toml
@@ -298,8 +298,8 @@ Para qualquer task relevante:
 
 1. Ler este `AGENTS.md`.
 2. Ler `docs/codex/workflow.md`.
-3. Ler a spec relacionada em `docs/specs/`.
-4. Ler a task relacionada em `docs/Tasks/`.
+3. Ler a spec relacionada em `specs/`.
+4. Ler a task relacionada em `Tasks/`.
 5. Planejar antes de codar.
 6. Listar arquivos que serão alterados.
 7. Implementar em mudanças pequenas.
@@ -349,3 +349,119 @@ Priorize:
 4. Simplicidade da V1.
 5. Modularidade.
 6. Preparação futura para SaaS/multiempresa.
+
+## 14. Regras modernas para Angular
+
+Estas regras complementam as regras do projeto PDV e devem orientar o Codex ao trabalhar no frontend.
+
+### 14.1 Versão e estilo moderno
+
+- Priorize Angular moderno.
+- Use componentes standalone.
+- Não adicione `standalone: true` em decorators quando o projeto estiver em Angular 20+; standalone é o padrão.
+- Use `ChangeDetectionStrategy.OnPush` em componentes novos.
+- Use `signals` para estado local de componentes.
+- Use `computed()` para estado derivado.
+- Use `set()` ou `update()` em signals; não use `mutate()`.
+- Use `input()` e `output()` em componentes novos, em vez de `@Input()` e `@Output()`, salvo quando o padrão existente do arquivo pedir consistência.
+- Use `inject()` em vez de injeção por construtor em serviços, guards, interceptors e componentes novos.
+- Use Reactive Forms para formulários de negócio.
+- Use lazy loading em rotas de módulos/features.
+
+### 14.2 Templates
+
+- Use control flow moderno: `@if`, `@for`, `@switch`.
+- Evite `*ngIf`, `*ngFor` e `*ngSwitch` em código novo.
+- Mantenha templates simples.
+- Mova lógica complexa para o TypeScript, preferencialmente com `computed()`.
+- Use `async` pipe quando lidar com Observables no template.
+- Não use `ngClass`; prefira bindings de `class`.
+- Não use `ngStyle`; prefira bindings de `style`.
+- Não assuma globais como `new Date()` diretamente no template.
+
+### 14.3 Componentes
+
+- Componentes devem ser pequenos e focados em uma responsabilidade.
+- Para componentes pequenos, templates inline são aceitáveis.
+- Para telas maiores do PDV, prefira arquivos separados:
+  - `feature-name.ts`
+  - `feature-name.html`
+  - `feature-name.css` ou `feature-name.scss`
+  - `feature-name.spec.ts`
+- Use nomes de arquivos em kebab-case.
+- Arquivos de teste devem terminar com `.spec.ts`.
+- Evite arquivos genéricos como `utils.ts`, `helpers.ts` e `common.ts` quando o conceito puder ter nome claro.
+- Agrupe arquivos relacionados no mesmo diretório da feature.
+
+### 14.4 Organização do frontend do PDV
+
+O frontend deve continuar organizado assim:
+
+```text
+frontend/
+  src/
+    app/
+      core/
+        auth/
+        guards/
+        interceptors/
+        services/
+        layout/
+
+      shared/
+        components/
+        pipes/
+        directives/
+        models/
+
+      modules/
+        login/
+        dashboard/
+        pdv/
+        products/
+        inventory/
+        cash-register/
+        sales/
+        delivery/
+        customers/
+        containers/
+        users/
+        roles/
+        settings/
+        reports/
+```
+
+A regra do projeto prevalece sobre a recomendação genérica de evitar pastas por tipo. Neste PDV, `core`, `shared` e `modules` são usados como fronteiras arquiteturais. Dentro de cada feature em `modules`, prefira organizar por feature/subfeature.
+
+### 14.5 Segurança no Angular
+
+- O frontend não acessa Keycloak diretamente.
+- O frontend chama somente o backend FastAPI.
+- Não salve tokens sensíveis em `localStorage`.
+- Prefira sessão/cookie HTTP-only gerenciado pelo backend quando a spec permitir.
+- Não use `innerHTML` com dados do usuário sem necessidade clara.
+- Evite `DomSanitizer.bypassSecurityTrust...`; se for inevitável, documente o motivo e revise segurança.
+- Não concatene strings para criar templates Angular.
+- Não coloque secrets em `environment.ts`.
+- Nunca coloque chaves de API no bundle do Angular.
+
+### 14.6 Acessibilidade e operação de caixa
+
+- Telas do PDV devem ser rápidas, legíveis e operáveis com teclado.
+- Botões críticos devem ter texto claro.
+- Estados de loading, vazio e erro devem ser explícitos.
+- Modais de autorização de supervisor devem controlar foco corretamente.
+- Inputs de venda devem ser fáceis de usar no balcão.
+- A interface deve funcionar bem em desktop e celular.
+
+### 14.7 Quando o Codex mexer no Angular
+
+Antes de alterar frontend, o Codex deve verificar:
+
+1. Versão do Angular no `package.json`.
+2. Estrutura real do projeto em `frontend/src/app`.
+3. Scripts disponíveis em `frontend/package.json`.
+4. Se o projeto usa CSS, SCSS, Angular Material, Tailwind ou outro padrão.
+5. Se já existe padrão local para componentes, services e rotas.
+6. Se a mudança exige atualização de testes.
+7. Se a mudança exige ajuste em guards/interceptors.
