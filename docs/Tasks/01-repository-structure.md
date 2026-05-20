@@ -55,31 +55,31 @@ Esta etapa cria estrutura, arquivos de base e placeholders. Ela não deve implem
 
 ### 3. Backend
 
-- [ ] Criar `backend/README.md`.
-- [ ] Criar `backend/pyproject.toml`.
-- [ ] Criar `backend/alembic.ini`.
-- [ ] Criar `backend/app/__init__.py`.
-- [ ] Criar `backend/app/main.py`.
-- [ ] Criar `backend/app/core/__init__.py`.
-- [ ] Criar `backend/app/core/config.py`.
-- [ ] Criar `backend/app/core/database.py`.
-- [ ] Criar `backend/app/core/security.py`.
-- [ ] Criar `backend/app/core/keycloak.py`.
-- [ ] Criar `backend/app/core/permissions.py`.
-- [ ] Criar `backend/app/core/audit.py`.
-- [ ] Criar `backend/app/core/exceptions.py`.
-- [ ] Criar `backend/app/modules/__init__.py`.
-- [ ] Criar os módulos backend previstos: `auth`, `users`, `roles`, `products`, `inventory`, `cash_register`, `sales`, `payments`, `printing`, `delivery`, `customers`, `containers`, `fiscal`, `settings`, `backup`, `sync` e `reports`.
-- [ ] Garantir `__init__.py` em todos os diretórios Python necessários.
-- [ ] Criar arquivos base dos módulos conforme a Spec 01: `router.py`, `service.py`, `repository.py`, `schemas.py`, `models.py` quando aplicável.
-- [ ] Criar providers iniciais de impressão em `backend/app/modules/printing/providers/`.
-- [ ] Criar providers iniciais fiscais em `backend/app/modules/fiscal/providers/`.
-- [ ] Criar `backend/app/modules/fiscal/provider.py`.
-- [ ] Criar `backend/app/migrations/README.md`.
-- [ ] Criar `backend/tests/__init__.py`.
-- [ ] Criar `backend/tests/conftest.py`.
-- [ ] Criar `backend/tests/unit/__init__.py`.
-- [ ] Criar `backend/tests/integration/__init__.py`.
+- [x] Criar `backend/README.md`.
+- [x] Criar `backend/pyproject.toml`.
+- [x] Criar `backend/alembic.ini`.
+- [x] Criar `backend/app/__init__.py`.
+- [x] Criar `backend/app/main.py`.
+- [x] Criar `backend/app/core/__init__.py`.
+- [x] Criar `backend/app/core/config.py`.
+- [x] Criar `backend/app/core/database.py`.
+- [x] Criar `backend/app/core/security.py`.
+- [x] Criar `backend/app/core/keycloak.py`.
+- [x] Criar `backend/app/core/permissions.py`.
+- [x] Criar `backend/app/core/audit.py`.
+- [x] Criar `backend/app/core/exceptions.py`.
+- [x] Criar `backend/app/modules/__init__.py`.
+- [x] Criar os módulos backend previstos: `auth`, `users`, `roles`, `products`, `inventory`, `cash_register`, `sales`, `payments`, `printing`, `delivery`, `customers`, `containers`, `fiscal`, `settings`, `backup`, `sync` e `reports`.
+- [x] Garantir `__init__.py` em todos os diretórios Python necessários.
+- [x] Criar arquivos base dos módulos conforme a Spec 01: `router.py`, `service.py`, `repository.py`, `schemas.py`, `models.py` quando aplicável.
+- [x] Criar providers iniciais de impressão em `backend/app/modules/printing/providers/`.
+- [x] Criar providers iniciais fiscais em `backend/app/modules/fiscal/providers/`.
+- [x] Criar `backend/app/modules/fiscal/provider.py`.
+- [x] Criar `backend/app/migrations/README.md`.
+- [x] Criar `backend/tests/__init__.py`.
+- [x] Criar `backend/tests/conftest.py`.
+- [x] Criar `backend/tests/unit/__init__.py`.
+- [x] Criar `backend/tests/integration/__init__.py`.
 
 ### 4. Frontend
 

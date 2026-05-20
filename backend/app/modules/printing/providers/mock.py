@@ -1,0 +1,1 @@
+"""Mock printing provider placeholder."""

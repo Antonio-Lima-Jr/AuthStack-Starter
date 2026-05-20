@@ -1,0 +1,41 @@
+[project]
+name = "pdv-distribuidora-backend"
+version = "0.1.0"
+description = "Backend FastAPI local-first para o PDV Distribuidora de Bebidas."
+requires-python = ">=3.12"
+dependencies = [
+  "alembic",
+  "fastapi",
+  "psycopg[binary]",
+  "pydantic",
+  "pydantic-settings",
+  "sqlalchemy",
+  "uvicorn[standard]",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx",
+  "mypy",
+  "pytest",
+  "pytest-asyncio",
+  "ruff",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = []
+strict = true
+warn_return_any = true
+warn_unused_configs = true

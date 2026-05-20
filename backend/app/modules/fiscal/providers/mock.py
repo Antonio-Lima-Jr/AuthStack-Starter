@@ -1,0 +1,1 @@
+"""Mock fiscal provider placeholder."""
