@@ -102,12 +102,12 @@ Esta etapa cria estrutura, arquivos de base e placeholders. Ela não deve implem
 
 ### 5. Nginx
 
-- [ ] Criar `nginx/README.md`.
-- [ ] Criar `nginx/nginx.conf`.
-- [ ] Criar `nginx/conf.d/default.conf`.
-- [ ] Configurar placeholder do Nginx com rota `/` para o frontend.
-- [ ] Configurar placeholder do Nginx com rota `/api/` para o backend.
-- [ ] Configurar placeholder do Nginx com rota `/auth/` para o Keycloak.
+- [x] Criar `nginx/README.md`.
+- [x] Criar `nginx/nginx.conf`.
+- [x] Criar `nginx/conf.d/default.conf`.
+- [x] Configurar placeholder do Nginx com rota `/` para o frontend.
+- [x] Configurar placeholder do Nginx com rota `/api/` para o backend.
+- [x] Configurar placeholder do Nginx com rota `/auth/` para o Keycloak.
 
 ### 6. Documentação
 
