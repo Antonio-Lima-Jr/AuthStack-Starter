@@ -154,12 +154,12 @@ Esta etapa cria estrutura, arquivos de base e placeholders. Ela não deve implem
 
 ### 9. VS Code e devcontainer
 
-- [ ] Criar `.vscode/launch.json`.
-- [ ] Criar `.vscode/settings.json`.
-- [ ] Criar `.devcontainer/backend/devcontainer.json`.
-- [ ] Configurar attach do VS Code no backend.
-- [ ] Prever porta de debug `5678`.
-- [ ] Configurar path mapping entre `backend/` local e `/app/backend` no container.
+- [x] Criar `.vscode/launch.json`.
+- [x] Criar `.vscode/settings.json`.
+- [x] Criar `.devcontainer/backend/devcontainer.json`.
+- [x] Configurar attach do VS Code no backend.
+- [x] Prever porta de debug `5678`.
+- [x] Configurar path mapping entre `backend/` local e `/app/backend` no container.
 
 ### 10. CI
 

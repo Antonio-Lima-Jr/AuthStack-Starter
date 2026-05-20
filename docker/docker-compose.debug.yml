@@ -1,0 +1,24 @@
+services:
+  backend:
+    command:
+      - python
+      - -m
+      - debugpy
+      - --listen
+      - 0.0.0.0:5678
+      - -m
+      - uvicorn
+      - app.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --reload
+    environment:
+      DEBUGPY_ENABLED: "true"
+      APP_ENV: development
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+      - "${BACKEND_DEBUG_PORT:-5678}:5678"
+    volumes:
+      - ../backend:/app/backend

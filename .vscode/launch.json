@@ -12,7 +12,7 @@
       "pathMappings": [
         {
           "localRoot": "${workspaceFolder}/backend",
-          "remoteRoot": "/app"
+          "remoteRoot": "/app/backend"
         }
       ],
       "justMyCode": true

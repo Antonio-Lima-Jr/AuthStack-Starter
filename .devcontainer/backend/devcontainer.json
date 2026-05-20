@@ -1,0 +1,30 @@
+{
+  "name": "PDV Backend",
+  "dockerComposeFile": [
+    "../../docker/docker-compose.yml",
+    "../../docker/docker-compose.debug.yml"
+  ],
+  "service": "backend",
+  "workspaceFolder": "/app/backend",
+  "shutdownAction": "stopCompose",
+  "forwardPorts": [
+    8000,
+    5678
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.testing.pytestEnabled": true,
+        "python.testing.pytestArgs": [
+          "tests"
+        ]
+      }
+    }
+  }
+}
