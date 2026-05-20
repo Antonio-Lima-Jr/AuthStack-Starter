@@ -41,17 +41,17 @@ Esta etapa cria estrutura, arquivos de base e placeholders. Ela não deve implem
 
 ### 2. Docker
 
-- [ ] Criar `docker/README.md`.
-- [ ] Criar `docker/docker-compose.yml`.
-- [ ] Criar `docker/.env.example`.
-- [ ] Criar `docker/postgres/init/.gitkeep`.
-- [ ] Criar `docker/keycloak/realm/.gitkeep`.
-- [ ] Criar `docker/backend/Dockerfile`.
-- [ ] Criar `docker/frontend/Dockerfile`.
-- [ ] Criar `docker/nginx/Dockerfile`.
-- [ ] Garantir que `docker/.env` não seja versionado.
-- [ ] Garantir que `docker/.env.example` seja versionado.
-- [ ] Deixar claro nos placeholders que cada serviço do Compose deverá declarar explicitamente suas variáveis em `environment`.
+- [x] Criar `docker/README.md`.
+- [x] Criar `docker/docker-compose.yml`.
+- [x] Criar `docker/.env.example`.
+- [x] Criar `docker/postgres/init/.gitkeep`.
+- [x] Criar `docker/keycloak/realm/.gitkeep`.
+- [x] Criar `docker/backend/Dockerfile`.
+- [x] Criar `docker/frontend/Dockerfile`.
+- [x] Criar `docker/nginx/Dockerfile`.
+- [x] Garantir que `docker/.env` não seja versionado.
+- [x] Garantir que `docker/.env.example` seja versionado.
+- [x] Deixar claro nos placeholders que cada serviço do Compose deverá declarar explicitamente suas variáveis em `environment`.
 
 ### 3. Backend
 
