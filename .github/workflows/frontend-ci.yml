@@ -1,0 +1,33 @@
+name: Frontend CI
+
+on:
+  pull_request:
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-ci.yml"
+  push:
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  placeholder:
+    name: Frontend placeholder
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check frontend structure placeholder
+        run: |
+          test -d frontend
+          test -f frontend/package.json
+          echo "Frontend CI placeholder for Spec 01."
+          echo "Real validation starts in the Angular base specs."
+
+      # Future validations:
+      # - npm test
+      # - npm run lint
+      # - npm run build

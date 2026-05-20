@@ -163,10 +163,10 @@ Esta etapa cria estrutura, arquivos de base e placeholders. Ela não deve implem
 
 ### 10. CI
 
-- [ ] Criar `.github/workflows/backend-ci.yml`.
-- [ ] Criar `.github/workflows/frontend-ci.yml`.
-- [ ] Manter workflows como placeholders, sem exigir build funcional nesta etapa.
-- [ ] Deixar a estrutura pronta para validações reais nas próximas specs.
+- [x] Criar `.github/workflows/backend-ci.yml`.
+- [x] Criar `.github/workflows/frontend-ci.yml`.
+- [x] Manter workflows como placeholders, sem exigir build funcional nesta etapa.
+- [x] Deixar a estrutura pronta para validações reais nas próximas specs.
 
 ---
 

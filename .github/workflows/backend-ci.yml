@@ -1,0 +1,35 @@
+name: Backend CI
+
+on:
+  pull_request:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-ci.yml"
+  push:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  placeholder:
+    name: Backend placeholder
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check backend structure placeholder
+        run: |
+          test -d backend
+          test -f backend/pyproject.toml
+          echo "Backend CI placeholder for Spec 01."
+          echo "Real validation starts in the backend base specs."
+
+      # Future validations:
+      # - pytest
+      # - ruff check .
+      # - ruff format --check .
+      # - mypy app
+      # - alembic current
