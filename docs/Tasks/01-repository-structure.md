@@ -111,21 +111,21 @@ Esta etapa cria estrutura, arquivos de base e placeholders. Ela não deve implem
 
 ### 6. Documentação
 
-- [ ] Criar `docs/architecture/overview.md`.
-- [ ] Criar `docs/architecture/local-first.md`.
-- [ ] Criar `docs/architecture/nginx-reverse-proxy.md`.
-- [ ] Criar `docs/architecture/auth-keycloak.md`.
-- [ ] Criar `docs/architecture/permissions.md`.
-- [ ] Criar `docs/architecture/sync-future.md`.
-- [ ] Criar `docs/architecture/docker-local-dev.md`.
-- [ ] Criar `docs/architecture/vscode-debug.md`.
-- [ ] Garantir que `docs/specs/01-repository-structure.md` esteja versionado.
-- [ ] Criar `docs/decisions/0001-monorepo.md`.
-- [ ] Criar `docs/decisions/0002-local-first.md`.
-- [ ] Criar `docs/decisions/0003-backend-auth-via-keycloak.md`.
-- [ ] Criar `docs/decisions/0004-nginx-reverse-proxy.md`.
-- [ ] Criar `docs/decisions/0005-docker-compose-inside-docker-folder.md`.
-- [ ] Criar `docs/decisions/0006-container-debug-with-vscode.md`.
+- [x] Criar `docs/architecture/overview.md`.
+- [x] Criar `docs/architecture/local-first.md`.
+- [x] Criar `docs/architecture/nginx-reverse-proxy.md`.
+- [x] Criar `docs/architecture/auth-keycloak.md`.
+- [x] Criar `docs/architecture/permissions.md`.
+- [x] Criar `docs/architecture/sync-future.md`.
+- [x] Criar `docs/architecture/docker-local-dev.md`.
+- [x] Criar `docs/architecture/vscode-debug.md`.
+- [x] Garantir que `docs/specs/01-repository-structure.md` esteja versionado.
+- [x] Criar `docs/decisions/0001-monorepo.md`.
+- [x] Criar `docs/decisions/0002-local-first.md`.
+- [x] Criar `docs/decisions/0003-backend-auth-via-keycloak.md`.
+- [x] Criar `docs/decisions/0004-nginx-reverse-proxy.md`.
+- [x] Criar `docs/decisions/0005-docker-compose-inside-docker-folder.md`.
+- [x] Criar `docs/decisions/0006-container-debug-with-vscode.md`.
 
 ### 7. Scripts
 
