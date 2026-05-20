@@ -1,4 +1,4 @@
 FROM nginx:1.27-alpine
 
-# Placeholder estrutural da Spec 01.
-# A imagem funcional sera implementada na proxima etapa.
+COPY nginx/nginx.conf /etc/nginx/nginx.conf
+COPY nginx/conf.d/default.conf /etc/nginx/conf.d/default.conf
