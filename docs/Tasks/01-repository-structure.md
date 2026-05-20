@@ -172,29 +172,29 @@ Esta etapa cria estrutura, arquivos de base e placeholders. Ela não deve implem
 
 ## Critérios de aceite
 
-- [ ] A estrutura final bate com a árvore definida na Spec 01.
-- [ ] `docker/docker-compose.yml` existe.
-- [ ] `docker/.env.example` existe.
-- [ ] `docker/.env` está ignorado pelo Git.
-- [ ] Backend, frontend, nginx, docker, scripts, storage, docs e CI possuem estrutura inicial.
-- [ ] Todos os diretórios Python necessários possuem `__init__.py`.
-- [ ] Nginx está previsto como proxy reverso.
-- [ ] VS Code está preparado para debug no backend.
-- [ ] Nenhuma regra de negócio real foi implementada nesta etapa.
-- [ ] A próxima spec, `02-local-docker-compose`, pode começar sem reorganizar pastas.
-- [ ] A estrutura deixa claro que o frontend não acessa Keycloak diretamente.
+- [x] A estrutura final bate com a árvore definida na Spec 01.
+- [x] `docker/docker-compose.yml` existe.
+- [x] `docker/.env.example` existe.
+- [x] `docker/.env` está ignorado pelo Git.
+- [x] Backend, frontend, nginx, docker, scripts, storage, docs e CI possuem estrutura inicial.
+- [x] Todos os diretórios Python necessários possuem `__init__.py`.
+- [x] Nginx está previsto como proxy reverso.
+- [x] VS Code está preparado para debug no backend.
+- [x] Nenhuma regra de negócio real foi implementada nesta etapa.
+- [x] A próxima spec, `02-local-docker-compose`, pode começar sem reorganizar pastas.
+- [x] A estrutura deixa claro que o frontend não acessa Keycloak diretamente.
 
 ---
 
 ## Test plan
 
-- [ ] Rodar `git status --short` para confirmar os arquivos criados e evitar alterações inesperadas.
-- [ ] Rodar `find . -maxdepth 4 -type f | sort` para conferir a estrutura criada.
-- [ ] Verificar manualmente que todos os diretórios Python esperados possuem `__init__.py`.
-- [ ] Verificar que `docker/.env` não aparece como arquivo versionável.
-- [ ] Verificar que `docker/.env.example` aparece como arquivo versionável.
-- [ ] Verificar que arquivos gerados em `storage/backups/`, `storage/logs/` e `storage/prints/` são ignorados.
-- [ ] Verificar que `storage/backups/.gitkeep`, `storage/logs/.gitkeep` e `storage/prints/.gitkeep` continuam versionáveis.
+- [x] Rodar `git status --short` para confirmar os arquivos criados e evitar alterações inesperadas.
+- [x] Rodar `find . -maxdepth 4 -type f | sort` para conferir a estrutura criada.
+- [x] Verificar manualmente que todos os diretórios Python esperados possuem `__init__.py`.
+- [x] Verificar que `docker/.env` não aparece como arquivo versionável.
+- [x] Verificar que `docker/.env.example` aparece como arquivo versionável.
+- [x] Verificar que arquivos gerados em `storage/backups/`, `storage/logs/` e `storage/prints/` são ignorados.
+- [x] Verificar que `storage/backups/.gitkeep`, `storage/logs/.gitkeep` e `storage/prints/.gitkeep` continuam versionáveis.
 
 ---
 
