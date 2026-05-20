@@ -24,8 +24,8 @@ Use a skill pdv-plan-from-spec.
 Leia:
 - AGENTS.md
 - docs/codex/workflow.md
-- specs/<arquivo>.md
-- Tasks/<arquivo>.md
+- docs/specs/<arquivo>.md
+- docs/Tasks/<arquivo>.md
 
 Não altere arquivos.
 Crie um plano de implementação com:
@@ -42,7 +42,7 @@ Crie um plano de implementação com:
 ```text
 Use a skill pdv-implement-task.
 
-Implemente Tasks/<arquivo>.md com base em specs/<arquivo>.md.
+Implemente docs/Tasks/<arquivo>.md com base em docs/specs/<arquivo>.md.
 
 Restrições:
 - siga AGENTS.md;

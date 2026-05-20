@@ -88,9 +88,9 @@ A aplicação deve funcionar sem internet, desde que o servidor local e a rede l
 │   ├── nginx/
 │   ├── postgres/
 │   └── keycloak/
-├── specs/
-├── Tasks/
 ├── docs/
+│   ├── specs/
+│   ├── Tasks/
 │   └── codex/
 ├── .codex/
 │   ├── config.toml
@@ -298,8 +298,8 @@ Para qualquer task relevante:
 
 1. Ler este `AGENTS.md`.
 2. Ler `docs/codex/workflow.md`.
-3. Ler a spec relacionada em `specs/`.
-4. Ler a task relacionada em `Tasks/`.
+3. Ler a spec relacionada em `docs/specs/`.
+4. Ler a task relacionada em `docs/Tasks/`.
 5. Planejar antes de codar.
 6. Listar arquivos que serão alterados.
 7. Implementar em mudanças pequenas.

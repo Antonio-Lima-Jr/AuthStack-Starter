@@ -62,7 +62,7 @@ Um bom pedido para Codex deve conter:
 Exemplo:
 
 ```text
-Implemente Tasks/03-backend-fastapi-base.md com base em specs/03-backend-fastapi-base.md.
+Implemente docs/Tasks/03-backend-fastapi-base.md com base em docs/specs/03-backend-fastapi-base.md.
 
 Restrições:
 - siga AGENTS.md;
