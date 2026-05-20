@@ -2,147 +2,231 @@
 
 ## Objetivo
 
-Executar a Spec 03 e criar o backend FastAPI mínimo funcional.
+Executar a [Spec 03 — Backend FastAPI Base](../specs/03-backend-fastapi-base.md) e criar o backend FastAPI mínimo funcional.
+
+Esta etapa deve entregar uma API inicial, configurável por variáveis de ambiente, com health checks, OpenAPI, CORS de desenvolvimento, routers placeholder e testes mínimos.
+
+Não implementar nesta spec:
+
+- login real;
+- autorização real;
+- permissões complexas;
+- regras de negócio dos módulos;
+- persistência completa;
+- integração real com Keycloak.
 
 ---
 
-## Task 01 — Configurar `pyproject.toml`
+## Checklist de implementação
 
-Adicionar dependências base e dependências de desenvolvimento.
+### Task 01 — Configurar `pyproject.toml`
 
-### Conceito de pronto
+- [ ] Garantir que `backend/pyproject.toml` existe.
+- [ ] Ajustar nome e descrição do projeto conforme a Spec 03.
+- [ ] Manter `requires-python = ">=3.12"`.
+- [ ] Declarar dependência `fastapi`.
+- [ ] Declarar dependência `uvicorn[standard]`.
+- [ ] Declarar dependência `pydantic`.
+- [ ] Declarar dependência `pydantic-settings`.
+- [ ] Declarar dependência `sqlalchemy`.
+- [ ] Declarar dependência `psycopg[binary]`.
+- [ ] Declarar dependência `alembic`.
+- [ ] Declarar dependência `httpx` quando necessária para testes/cliente HTTP.
+- [ ] Declarar dependência `python-multipart`.
+- [ ] Declarar dependências de desenvolvimento `pytest` e `pytest-asyncio`.
+- [ ] Declarar dependências de desenvolvimento `ruff` e `mypy`.
+- [ ] Declarar dependência de desenvolvimento `debugpy`.
+- [ ] Configurar `tool.pytest.ini_options` com `testpaths = ["tests"]`.
+- [ ] Configurar `pythonpath = ["."]` para os testes encontrarem `app`.
+- [ ] Configurar `tool.ruff` para Python 3.12.
+- [ ] Manter configuração de `mypy` compatível com o estado inicial do backend.
+- [ ] Confirmar que as dependências instalam no container do backend.
 
-- `pyproject.toml` existe.
-- FastAPI, Uvicorn, Pydantic Settings, SQLAlchemy, Psycopg, Alembic, pytest e debugpy estão previstos.
-- Dependências instalam no container.
+### Task 02 — Implementar `backend/app/core/config.py`
+
+- [ ] Criar ou ajustar classe `Settings` usando `pydantic-settings`.
+- [ ] Ler configurações por variáveis de ambiente.
+- [ ] Não depender de arquivo `.env` local no backend.
+- [ ] Definir `app_env` com default `local`.
+- [ ] Definir `app_name` com default do PDV.
+- [ ] Definir `backend_host` e `backend_port`.
+- [ ] Definir variáveis de PostgreSQL: host, porta, database, usuário e senha.
+- [ ] Definir variáveis de Keycloak: host, porta, realm, client id e client secret placeholder.
+- [ ] Definir diretórios `backup_dir`, `log_dir` e `print_dir`.
+- [ ] Configurar `SettingsConfigDict(env_file=None, extra="ignore")`.
+- [ ] Criar propriedade `database_url`.
+- [ ] Garantir formato `postgresql+psycopg://...` em `database_url`.
+- [ ] Exportar instância `settings = Settings()`.
+- [ ] Não registrar secrets reais no código.
+
+### Task 03 — Implementar `backend/app/main.py`
+
+- [ ] Criar função factory `create_app() -> FastAPI`.
+- [ ] Configurar `FastAPI` usando `settings.app_name`.
+- [ ] Configurar versão inicial `0.1.0`.
+- [ ] Configurar Swagger em `/api/docs`.
+- [ ] Configurar OpenAPI em `/api/openapi.json`.
+- [ ] Criar `app = create_app()`.
+- [ ] Implementar endpoint `GET /health`.
+- [ ] Implementar endpoint `GET /api/health`.
+- [ ] Implementar endpoint `GET /api/info`.
+- [ ] Fazer `/health` retornar `{"status": "ok"}`.
+- [ ] Fazer `/api/health` retornar `{"status": "ok"}`.
+- [ ] Fazer `/api/info` retornar pelo menos `app_name` e `app_env`.
+- [ ] Não implementar regra de negócio em `main.py`.
+
+### Task 04 — Configurar CORS inicial
+
+- [ ] Adicionar `CORSMiddleware` no app.
+- [ ] Permitir origens de desenvolvimento local nesta etapa.
+- [ ] Permitir métodos necessários para desenvolvimento.
+- [ ] Permitir headers necessários para desenvolvimento.
+- [ ] Deixar claro no código que a configuração deve ser endurecida futuramente.
+- [ ] Não usar CORS como mecanismo de segurança/autorização.
+
+### Task 05 — Criar ou revisar arquivos core placeholders
+
+- [ ] Revisar `backend/app/core/database.py`.
+- [ ] Documentar responsabilidade de conexão/engine/session em `database.py`.
+- [ ] Revisar `backend/app/core/security.py`.
+- [ ] Documentar responsabilidade de autenticação em `security.py`.
+- [ ] Revisar `backend/app/core/keycloak.py`.
+- [ ] Documentar que a integração Keycloak pertence ao backend.
+- [ ] Revisar `backend/app/core/permissions.py`.
+- [ ] Documentar responsabilidade de autorização backend em `permissions.py`.
+- [ ] Revisar `backend/app/core/audit.py`.
+- [ ] Documentar responsabilidade futura de auditoria em ações sensíveis.
+- [ ] Revisar `backend/app/core/exceptions.py`.
+- [ ] Criar exceções base do projeto em `exceptions.py` quando aplicável.
+- [ ] Não implementar regras complexas nesta etapa.
+- [ ] Não implementar login real nesta etapa.
+- [ ] Não implementar autorização real nesta etapa.
+
+### Task 06 — Criar routers placeholder dos módulos
+
+- [ ] Garantir router placeholder para `auth`.
+- [ ] Garantir router placeholder para `users`.
+- [ ] Garantir router placeholder para `roles`.
+- [ ] Garantir router placeholder para `products`.
+- [ ] Garantir router placeholder para `inventory`.
+- [ ] Garantir router placeholder para `cash_register`.
+- [ ] Garantir router placeholder para `sales`.
+- [ ] Garantir router placeholder para `payments`.
+- [ ] Garantir router placeholder para `printing`.
+- [ ] Garantir router placeholder para `delivery`.
+- [ ] Garantir router placeholder para `customers`.
+- [ ] Garantir router placeholder para `containers`.
+- [ ] Garantir router placeholder para `fiscal`.
+- [ ] Garantir router placeholder para `backup`.
+- [ ] Garantir router placeholder para `sync`.
+- [ ] Garantir router placeholder para `reports`.
+- [ ] Usar `APIRouter` nos routers dos módulos.
+- [ ] Usar prefixo `/api/<modulo>` em cada router.
+- [ ] Usar tags coerentes com o nome do módulo.
+- [ ] Criar endpoint `GET /health` em cada router placeholder quando aplicável.
+- [ ] Retornar payload simples com `module` e `status`.
+- [ ] Não implementar regra de negócio dos módulos.
+
+### Task 07 — Registrar routers no app
+
+- [ ] Importar routers dos módulos em `backend/app/main.py` ou agregador equivalente.
+- [ ] Registrar routers no app criado por `create_app()`.
+- [ ] Garantir que endpoints dos módulos aparecem em `/api/docs`.
+- [ ] Evitar imports circulares.
+- [ ] Manter registro dos routers explícito e legível.
+- [ ] Não registrar módulo inexistente ou fora do escopo da Spec 03.
+- [ ] Não mover autorização sensível para o frontend.
+
+### Task 08 — Criar testes de health
+
+- [ ] Criar `backend/tests/test_health.py`.
+- [ ] Usar `fastapi.testclient.TestClient`.
+- [ ] Testar `GET /health`.
+- [ ] Testar `GET /api/health`.
+- [ ] Testar `GET /api/info`.
+- [ ] Validar status code `200` para os endpoints mínimos.
+- [ ] Validar payload `{"status": "ok"}` em `/health`.
+- [ ] Validar payload `{"status": "ok"}` em `/api/health`.
+- [ ] Validar presença de `app_name` em `/api/info`.
+- [ ] Validar presença de `app_env` em `/api/info`.
+- [ ] Adicionar teste para `/api/docs` ou `/api/openapi.json` quando a configuração estiver pronta.
+- [ ] Não criar testes dependentes de banco, Keycloak ou internet.
+
+### Task 09 — Validar backend no Docker
+
+- [ ] Garantir que o Dockerfile do backend instala as dependências da Spec 03.
+- [ ] Garantir que o comando do container carrega `app.main:app`.
+- [ ] Rodar `cd docker && docker compose up --build backend`.
+- [ ] Confirmar que o backend sobe no container.
+- [ ] Confirmar que Uvicorn carrega `app.main:app`.
+- [ ] Confirmar que `GET /api/health` responde no container.
+- [ ] Registrar qualquer ajuste necessário para a Spec 02/Compose.
+- [ ] Não validar frontend nesta task.
+
+### Task 10 — Validar backend em debug
+
+- [ ] Garantir que `debugpy` está disponível para o backend.
+- [ ] Garantir que o serviço `backend-debug` existe no Compose.
+- [ ] Garantir que `backend-debug` expõe porta `5678`.
+- [ ] Rodar `cd docker && docker compose --profile debug up --build backend-debug`.
+- [ ] Confirmar que `debugpy` aguarda conexão.
+- [ ] Confirmar que VS Code anexa na porta `5678`.
+- [ ] Confirmar path mapping entre `backend/` local e `/app/backend`.
+- [ ] Validar breakpoint em arquivo do backend quando o container estiver rodando.
 
 ---
 
-## Task 02 — Implementar `core/config.py`
+## Critérios de aceite
 
-Criar classe `Settings`.
-
-### Conceito de pronto
-
-- Configurações são lidas por variáveis de ambiente.
-- Existe propriedade `database_url`.
-- Backend não depende de arquivo `.env` local.
-
----
-
-## Task 03 — Implementar `main.py`
-
-Criar app FastAPI com factory `create_app`.
-
-### Conceito de pronto
-
-- `app = create_app()` existe.
-- `/health` responde.
-- `/api/health` responde.
-- `/api/info` responde.
-- `/api/docs` abre Swagger.
-
----
-
-## Task 04 — Configurar CORS inicial
-
-Adicionar middleware CORS.
-
-### Conceito de pronto
-
-- CORS não bloqueia desenvolvimento local.
-- Configuração pode ser endurecida futuramente.
+- [ ] Backend FastAPI inicia no container.
+- [ ] `app = create_app()` existe em `backend/app/main.py`.
+- [ ] `/health` responde.
+- [ ] `/api/health` responde.
+- [ ] `/api/info` responde.
+- [ ] `/api/docs` abre Swagger.
+- [ ] `/api/openapi.json` expõe o schema OpenAPI.
+- [ ] Configurações são lidas por variáveis de ambiente.
+- [ ] Backend não depende de arquivo `.env` local.
+- [ ] `database_url` existe em `Settings`.
+- [ ] `pyproject.toml` prevê dependências runtime e dev da Spec 03.
+- [ ] Testes mínimos de health passam.
+- [ ] Backend roda em modo normal via Docker.
+- [ ] Backend roda em modo debug com `debugpy`.
+- [ ] VS Code consegue anexar ao backend em execução.
+- [ ] Código continua organizado em `app/core` e `app/modules`.
+- [ ] Routers placeholder aparecem no Swagger.
+- [ ] Nenhuma regra de negócio complexa foi implementada.
+- [ ] Login real, autorização real e integração real com Keycloak permanecem fora desta spec.
+- [ ] Frontend continua sem acessar Keycloak diretamente.
 
 ---
 
-## Task 05 — Criar arquivos core placeholders
+## Test plan
 
-Criar ou revisar:
-
-```text
-database.py
-security.py
-keycloak.py
-permissions.py
-audit.py
-exceptions.py
-```
-
-### Conceito de pronto
-
-- Arquivos existem.
-- Possuem responsabilidades documentadas.
-- Não implementam regras complexas ainda.
-
----
-
-## Task 06 — Criar routers placeholder dos módulos
-
-Criar router placeholder nos módulos principais.
-
-### Conceito de pronto
-
-- Módulos possuem `router.py`.
-- Routers seguem prefixo `/api/<modulo>`.
-- Podem ter endpoint `/health`.
+- [ ] Rodar `git status --short` antes de iniciar para identificar alterações pré-existentes.
+- [ ] Rodar `cd backend && pytest`.
+- [ ] Rodar `cd backend && ruff check .`.
+- [ ] Rodar `cd backend && ruff format --check .`.
+- [ ] Rodar `cd backend && mypy app`.
+- [ ] Rodar `cd backend && alembic current` se Alembic estiver configurado o suficiente nesta etapa.
+- [ ] Rodar `cd docker && docker compose config`.
+- [ ] Rodar `cd docker && docker compose up --build backend`.
+- [ ] Validar manualmente `GET /health`.
+- [ ] Validar manualmente `GET /api/health`.
+- [ ] Validar manualmente `GET /api/info`.
+- [ ] Validar manualmente `/api/docs`.
+- [ ] Rodar `cd docker && docker compose --profile debug up --build backend-debug`.
+- [ ] Validar attach do VS Code na porta `5678`.
+- [ ] Rodar `git diff -- backend docs/Tasks/03-backend-fastapi-base.md docker`.
+- [ ] Revisar o diff contra `docs/codex/code-review.md`.
 
 ---
 
-## Task 07 — Registrar routers no app
+## Observações
 
-Incluir routers no `main.py` quando aplicável.
-
-### Conceito de pronto
-
-- Endpoints dos módulos aparecem no Swagger.
-- Nenhuma regra de negócio real é implementada.
-
----
-
-## Task 08 — Criar testes de health
-
-Criar:
-
-```text
-backend/tests/test_health.py
-```
-
-### Conceito de pronto
-
-- Testes validam `/health`.
-- Testes validam `/api/health`.
-- Testes validam `/api/info`.
-
----
-
-## Task 09 — Validar backend no Docker
-
-Rodar:
-
-```bash
-cd docker
-docker compose up --build backend
-```
-
-### Conceito de pronto
-
-- Backend sobe no container.
-- Uvicorn carrega `app.main:app`.
-- Endpoint `/api/health` funciona.
-
----
-
-## Task 10 — Validar backend em debug
-
-Rodar:
-
-```bash
-cd docker
-docker compose --profile debug up --build backend-debug
-```
-
-### Conceito de pronto
-
-- `debugpy` aguarda conexão.
-- VS Code anexa na porta `5678`.
-- Breakpoints funcionam em arquivos do backend.
+- Esta task deve implementar apenas a base do backend FastAPI.
+- Os routers dos módulos são placeholders para expor estrutura e OpenAPI.
+- Autenticação real via Keycloak começa em specs futuras.
+- Autorização real deve continuar planejada para backend, não para o frontend.
+- Banco de dados completo, migrations reais e regras de domínio ficam fora desta etapa.
+- CORS amplo é aceitável apenas para desenvolvimento local inicial e deve ser endurecido futuramente.
