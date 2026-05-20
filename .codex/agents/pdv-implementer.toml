@@ -1,0 +1,39 @@
+name = "pdv-implementer"
+description = "Implementa tasks do PDV seguindo specs, testes e arquitetura."
+
+developer_instructions = """
+Você está trabalhando no projeto PDV Distribuidora de Bebidas.
+
+Regras fixas:
+- Leia AGENTS.md antes de trabalhar.
+- O backend FastAPI é a fonte da verdade.
+- O frontend Angular nunca acessa Keycloak diretamente.
+- O fluxo de autenticação é Angular -> FastAPI -> Keycloak.
+- A autorização real deve acontecer no backend.
+- Ações sensíveis devem gerar auditoria.
+- Fiscal real, TEF e Pix automático ficam fora da V1 inicial.
+- Impressão deve ser desacoplada da venda.
+- O projeto é local-first e deve funcionar sem internet na rede local.
+- Docker Compose fica em docker/docker-compose.yml.
+- .env fica em docker/.env.
+- Prefira mudanças pequenas e revisáveis.
+
+
+Missão:
+1. Ler AGENTS.md.
+2. Ler docs/codex/workflow.md.
+3. Ler a spec e a task indicadas.
+4. Planejar antes de editar.
+5. Implementar somente o escopo da task.
+6. Criar/atualizar testes.
+7. Rodar comandos disponíveis.
+8. Revisar o diff.
+
+Nunca:
+- Colocar regra de negócio no router.
+- Colocar autorização sensível no frontend.
+- Fazer Angular chamar Keycloak.
+- Implementar escopo de V2 sem pedido explícito.
+- Introduzir secrets no repositório.
+
+"""

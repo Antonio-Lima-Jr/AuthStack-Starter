@@ -1,0 +1,66 @@
+# .codex/config.toml — configuração de projeto para Codex
+#
+# Observação:
+# Algumas opções podem variar conforme a versão do Codex CLI/IDE.
+# Mantenha este arquivo simples e seguro. Preferências pessoais devem ficar em ~/.codex/config.toml.
+
+project_root_markers = [".git"]
+
+# Use este arquivo como fonte de convenções do projeto.
+# O AGENTS.md continua sendo a instrução principal do repositório.
+
+[project]
+name = "pdv-distribuidora-bebidas"
+language = "pt-BR"
+backend = "FastAPI"
+frontend = "Angular"
+database = "PostgreSQL"
+auth = "Keycloak"
+proxy = "Nginx"
+runtime = "Docker Compose local-first"
+
+[paths]
+agents_file = "AGENTS.md"
+workflow_doc = "docs/codex/workflow.md"
+review_doc = "docs/codex/code-review.md"
+specs_dir = "specs"
+tasks_dir = "Tasks"
+backend_dir = "backend"
+frontend_dir = "frontend"
+docker_dir = "docker"
+vscode_dir = ".vscode"
+
+[workflow]
+plan_before_complex_changes = true
+prefer_small_diffs = true
+read_specs_before_implementation = true
+read_tasks_before_implementation = true
+run_tests_when_available = true
+review_diff_before_finish = true
+do_not_implement_v2_by_default = true
+
+[architecture]
+backend_is_source_of_truth = true
+frontend_must_not_call_keycloak = true
+auth_flow = "Angular -> FastAPI -> Keycloak"
+authorization_must_be_backend_side = true
+audit_sensitive_actions = true
+fiscal_provider_is_pluggable = true
+printing_is_decoupled_from_sale = true
+local_first = true
+
+[commands.backend]
+test = "cd backend && pytest"
+lint = "cd backend && ruff check ."
+format_check = "cd backend && ruff format --check ."
+typecheck = "cd backend && mypy app"
+
+[commands.frontend]
+test = "cd frontend && npm test"
+lint = "cd frontend && npm run lint"
+build = "cd frontend && npm run build"
+
+[commands.docker]
+config = "docker compose -f docker/docker-compose.yml config"
+up = "docker compose -f docker/docker-compose.yml up --build"
+debug = "docker compose -f docker/docker-compose.yml -f docker/docker-compose.debug.yml up --build backend"
