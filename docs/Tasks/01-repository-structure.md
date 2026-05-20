@@ -28,16 +28,16 @@ Esta etapa cria estrutura, arquivos de base e placeholders. Ela não deve implem
 
 ### 1. Arquivos raiz
 
-- [ ] Criar `README.md`.
-- [ ] Criar `.gitignore`.
-- [ ] Criar `.editorconfig`.
-- [ ] Garantir que o README explique objetivo, stack, arquitetura local-first, Nginx, Docker Compose, debug e responsabilidade das principais pastas.
-- [ ] Configurar `.gitignore` para ignorar `docker/.env`.
-- [ ] Configurar `.gitignore` para ignorar caches Python, como `__pycache__/`, `*.pyc`, `.pytest_cache/`, `.mypy_cache/`, `.ruff_cache/`, `.venv/` e `venv/`.
-- [ ] Configurar `.gitignore` para ignorar `node_modules/`, `dist/` e `.angular/`.
-- [ ] Configurar `.gitignore` para ignorar dados locais Docker, como `docker-data/`, `postgres-data/` e `keycloak-data/`.
-- [ ] Configurar `.gitignore` para ignorar arquivos gerados em `storage/backups/`, `storage/logs/` e `storage/prints/`, preservando os `.gitkeep`.
-- [ ] Configurar `.editorconfig` com padrões básicos de charset, final de linha, indentação e newline final.
+- [x] Criar `README.md`.
+- [x] Criar `.gitignore`.
+- [x] Criar `.editorconfig`.
+- [x] Garantir que o README explique objetivo, stack, arquitetura local-first, Nginx, Docker Compose, debug e responsabilidade das principais pastas.
+- [x] Configurar `.gitignore` para ignorar `docker/.env`.
+- [x] Configurar `.gitignore` para ignorar caches Python, como `__pycache__/`, `*.pyc`, `.pytest_cache/`, `.mypy_cache/`, `.ruff_cache/`, `.venv/` e `venv/`.
+- [x] Configurar `.gitignore` para ignorar `node_modules/`, `dist/` e `.angular/`.
+- [x] Configurar `.gitignore` para ignorar dados locais Docker, como `docker-data/`, `postgres-data/` e `keycloak-data/`.
+- [x] Configurar `.gitignore` para ignorar arquivos gerados em `storage/backups/`, `storage/logs/` e `storage/prints/`, preservando os `.gitkeep`.
+- [x] Configurar `.editorconfig` com padrões básicos de charset, final de linha, indentação e newline final.
 
 ### 2. Docker
 

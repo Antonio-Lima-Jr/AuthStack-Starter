@@ -1,0 +1,44 @@
+# Environment files
+.env
+*.env
+docker/.env
+!docker/.env.example
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# Docker local data
+docker-data/
+postgres-data/
+keycloak-data/
+
+# Storage local
+storage/backups/*
+storage/logs/*
+storage/prints/*
+!storage/backups/.gitkeep
+!storage/logs/.gitkeep
+!storage/prints/.gitkeep
+
+# IDE
+.idea/
+
+# VS Code
+.vscode/*
+!.vscode/launch.json
+!.vscode/settings.json
+
+# OS
+.DS_Store
+Thumbs.db
