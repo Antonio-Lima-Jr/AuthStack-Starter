@@ -77,30 +77,30 @@ Não implementar nesta spec:
 
 ### Task 04 — Configurar CORS inicial
 
-- [ ] Adicionar `CORSMiddleware` no app.
-- [ ] Permitir origens de desenvolvimento local nesta etapa.
-- [ ] Permitir métodos necessários para desenvolvimento.
-- [ ] Permitir headers necessários para desenvolvimento.
-- [ ] Deixar claro no código que a configuração deve ser endurecida futuramente.
-- [ ] Não usar CORS como mecanismo de segurança/autorização.
+- [x] Adicionar `CORSMiddleware` no app.
+- [x] Permitir origens de desenvolvimento local nesta etapa.
+- [x] Permitir métodos necessários para desenvolvimento.
+- [x] Permitir headers necessários para desenvolvimento.
+- [x] Deixar claro no código que a configuração deve ser endurecida futuramente.
+- [x] Não usar CORS como mecanismo de segurança/autorização.
 
 ### Task 05 — Criar ou revisar arquivos core placeholders
 
-- [ ] Revisar `backend/app/core/database.py`.
-- [ ] Documentar responsabilidade de conexão/engine/session em `database.py`.
-- [ ] Revisar `backend/app/core/security.py`.
-- [ ] Documentar responsabilidade de autenticação em `security.py`.
-- [ ] Revisar `backend/app/core/keycloak.py`.
-- [ ] Documentar que a integração Keycloak pertence ao backend.
-- [ ] Revisar `backend/app/core/permissions.py`.
-- [ ] Documentar responsabilidade de autorização backend em `permissions.py`.
-- [ ] Revisar `backend/app/core/audit.py`.
-- [ ] Documentar responsabilidade futura de auditoria em ações sensíveis.
-- [ ] Revisar `backend/app/core/exceptions.py`.
-- [ ] Criar exceções base do projeto em `exceptions.py` quando aplicável.
-- [ ] Não implementar regras complexas nesta etapa.
-- [ ] Não implementar login real nesta etapa.
-- [ ] Não implementar autorização real nesta etapa.
+- [x] Revisar `backend/app/core/database.py`.
+- [x] Documentar responsabilidade de conexão/engine/session em `database.py`.
+- [x] Revisar `backend/app/core/security.py`.
+- [x] Documentar responsabilidade de autenticação em `security.py`.
+- [x] Revisar `backend/app/core/keycloak.py`.
+- [x] Documentar que a integração Keycloak pertence ao backend.
+- [x] Revisar `backend/app/core/permissions.py`.
+- [x] Documentar responsabilidade de autorização backend em `permissions.py`.
+- [x] Revisar `backend/app/core/audit.py`.
+- [x] Documentar responsabilidade futura de auditoria em ações sensíveis.
+- [x] Revisar `backend/app/core/exceptions.py`.
+- [x] Criar exceções base do projeto em `exceptions.py` quando aplicável.
+- [x] Não implementar regras complexas nesta etapa.
+- [x] Não implementar login real nesta etapa.
+- [x] Não implementar autorização real nesta etapa.
 
 ### Task 06 — Criar routers placeholder dos módulos
 

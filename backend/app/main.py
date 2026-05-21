@@ -1,8 +1,18 @@
 """FastAPI application entrypoint."""
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
+
+DEV_CORS_ORIGINS = [
+    "http://localhost",
+    "http://localhost:4200",
+    "http://localhost:8000",
+    "http://127.0.0.1",
+    "http://127.0.0.1:4200",
+    "http://127.0.0.1:8000",
+]
 
 
 def create_app() -> FastAPI:
@@ -12,6 +22,16 @@ def create_app() -> FastAPI:
         version=settings.app_version,
         docs_url="/api/docs",
         openapi_url="/api/openapi.json",
+    )
+
+    # Initial development-only CORS. Tighten before production; authorization
+    # must always remain in backend dependencies/services, never in CORS.
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=DEV_CORS_ORIGINS,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
     )
 
     @app.get("/health", tags=["health"])

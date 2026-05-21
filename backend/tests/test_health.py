@@ -44,3 +44,18 @@ def test_api_docs_and_openapi_are_configured() -> None:
     assert docs_response.status_code == 200
     assert openapi_response.status_code == 200
     assert openapi_response.json()["info"]["version"] == settings.app_version
+
+
+def test_development_cors_allows_local_frontend_origin() -> None:
+    client = TestClient(create_app())
+
+    response = client.options(
+        "/api/health",
+        headers={
+            "Origin": "http://localhost:4200",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "http://localhost:4200"
