@@ -44,20 +44,20 @@ Não implementar nesta spec:
 
 ### Task 02 — Implementar `backend/app/core/config.py`
 
-- [ ] Criar ou ajustar classe `Settings` usando `pydantic-settings`.
-- [ ] Ler configurações por variáveis de ambiente.
-- [ ] Não depender de arquivo `.env` local no backend.
-- [ ] Definir `app_env` com default `local`.
-- [ ] Definir `app_name` com default do PDV.
-- [ ] Definir `backend_host` e `backend_port`.
-- [ ] Definir variáveis de PostgreSQL: host, porta, database, usuário e senha.
-- [ ] Definir variáveis de Keycloak: host, porta, realm, client id e client secret placeholder.
-- [ ] Definir diretórios `backup_dir`, `log_dir` e `print_dir`.
-- [ ] Configurar `SettingsConfigDict(env_file=None, extra="ignore")`.
-- [ ] Criar propriedade `database_url`.
-- [ ] Garantir formato `postgresql+psycopg://...` em `database_url`.
-- [ ] Exportar instância `settings = Settings()`.
-- [ ] Não registrar secrets reais no código.
+- [x] Criar ou ajustar classe `Settings` usando `pydantic-settings`.
+- [x] Ler configurações por variáveis de ambiente.
+- [x] Não depender de arquivo `.env` local no backend.
+- [x] Definir `app_env` com default `local`.
+- [x] Definir `app_name` com default do PDV.
+- [x] Definir `backend_host` e `backend_port`.
+- [x] Definir variáveis de PostgreSQL: host, porta, database, usuário e senha.
+- [x] Definir variáveis de Keycloak: host, porta, realm, client id e client secret placeholder.
+- [x] Definir diretórios `backup_dir`, `log_dir` e `print_dir`.
+- [x] Configurar `SettingsConfigDict(env_file=None, extra="ignore")`.
+- [x] Criar propriedade `database_url`.
+- [x] Garantir formato `postgresql+psycopg://...` em `database_url`.
+- [x] Exportar instância `settings = Settings()`.
+- [x] Não registrar secrets reais no código.
 
 ### Task 03 — Implementar `backend/app/main.py`
 
