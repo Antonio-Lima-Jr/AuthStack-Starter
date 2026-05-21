@@ -129,13 +129,13 @@ Não implementar nesta spec:
 
 ### Task 07 — Registrar routers no app
 
-- [ ] Importar routers dos módulos em `backend/app/main.py` ou agregador equivalente.
-- [ ] Registrar routers no app criado por `create_app()`.
-- [ ] Garantir que endpoints dos módulos aparecem em `/api/docs`.
-- [ ] Evitar imports circulares.
-- [ ] Manter registro dos routers explícito e legível.
-- [ ] Não registrar módulo inexistente ou fora do escopo da Spec 03.
-- [ ] Não mover autorização sensível para o frontend.
+- [x] Importar routers dos módulos em `backend/app/main.py` ou agregador equivalente.
+- [x] Registrar routers no app criado por `create_app()`.
+- [x] Garantir que endpoints dos módulos aparecem em `/api/docs`.
+- [x] Evitar imports circulares.
+- [x] Manter registro dos routers explícito e legível.
+- [x] Não registrar módulo inexistente ou fora do escopo da Spec 03.
+- [x] Não mover autorização sensível para o frontend.
 
 ### Task 08 — Criar testes de health
 

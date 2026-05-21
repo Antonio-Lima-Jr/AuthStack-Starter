@@ -7,6 +7,8 @@ import pytest
 from fastapi import APIRouter, FastAPI
 from fastapi.testclient import TestClient
 
+from app.main import create_app
+
 MODULE_ROUTERS = [
     ("auth", "/v1/auth/health"),
     ("users", "/v1/users/health"),
@@ -50,3 +52,27 @@ def test_module_router_health_placeholder(
 
     assert response.status_code == 200
     assert response.json() == {"module": module_name, "status": "ok"}
+
+
+@pytest.mark.parametrize(("module_name", "health_path"), MODULE_ROUTERS)
+def test_module_router_is_registered_on_application(
+    module_name: str,
+    health_path: str,
+) -> None:
+    client = TestClient(create_app())
+
+    response = client.get(health_path)
+
+    assert response.status_code == 200
+    assert response.json() == {"module": module_name, "status": "ok"}
+
+
+def test_module_routes_are_exposed_in_openapi_schema() -> None:
+    client = TestClient(create_app())
+
+    response = client.get("/api/openapi.json")
+    paths = response.json()["paths"]
+
+    assert response.status_code == 200
+    for _, health_path in MODULE_ROUTERS:
+        assert health_path in paths

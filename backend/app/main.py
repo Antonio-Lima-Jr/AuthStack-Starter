@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
+from app.modules.routers import register_module_routers
 
 DEV_CORS_ORIGINS = [
     "http://localhost",
@@ -33,6 +34,8 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    register_module_routers(app)
 
     @app.get("/health", tags=["health"])
     def api_health() -> dict[str, str]:
