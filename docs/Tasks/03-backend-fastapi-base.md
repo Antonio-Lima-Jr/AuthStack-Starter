@@ -104,28 +104,28 @@ Não implementar nesta spec:
 
 ### Task 06 — Criar routers placeholder dos módulos
 
-- [ ] Garantir router placeholder para `auth`.
-- [ ] Garantir router placeholder para `users`.
-- [ ] Garantir router placeholder para `roles`.
-- [ ] Garantir router placeholder para `products`.
-- [ ] Garantir router placeholder para `inventory`.
-- [ ] Garantir router placeholder para `cash_register`.
-- [ ] Garantir router placeholder para `sales`.
-- [ ] Garantir router placeholder para `payments`.
-- [ ] Garantir router placeholder para `printing`.
-- [ ] Garantir router placeholder para `delivery`.
-- [ ] Garantir router placeholder para `customers`.
-- [ ] Garantir router placeholder para `containers`.
-- [ ] Garantir router placeholder para `fiscal`.
-- [ ] Garantir router placeholder para `backup`.
-- [ ] Garantir router placeholder para `sync`.
-- [ ] Garantir router placeholder para `reports`.
-- [ ] Usar `APIRouter` nos routers dos módulos.
-- [ ] Usar prefixo `/api/<modulo>` em cada router.
-- [ ] Usar tags coerentes com o nome do módulo.
-- [ ] Criar endpoint `GET /health` em cada router placeholder quando aplicável.
-- [ ] Retornar payload simples com `module` e `status`.
-- [ ] Não implementar regra de negócio dos módulos.
+- [x] Garantir router placeholder para `auth`.
+- [x] Garantir router placeholder para `users`.
+- [x] Garantir router placeholder para `roles`.
+- [x] Garantir router placeholder para `products`.
+- [x] Garantir router placeholder para `inventory`.
+- [x] Garantir router placeholder para `cash_register`.
+- [x] Garantir router placeholder para `sales`.
+- [x] Garantir router placeholder para `payments`.
+- [x] Garantir router placeholder para `printing`.
+- [x] Garantir router placeholder para `delivery`.
+- [x] Garantir router placeholder para `customers`.
+- [x] Garantir router placeholder para `containers`.
+- [x] Garantir router placeholder para `fiscal`.
+- [x] Garantir router placeholder para `backup`.
+- [x] Garantir router placeholder para `sync`.
+- [x] Garantir router placeholder para `reports`.
+- [x] Usar `APIRouter` nos routers dos módulos.
+- [x] Usar prefixo `/v1/<modulo>` em cada router.
+- [x] Usar tags coerentes com o nome do módulo.
+- [x] Criar endpoint `GET /health` em cada router placeholder quando aplicável.
+- [x] Retornar payload simples com `module` e `status`.
+- [x] Não implementar regra de negócio dos módulos.
 
 ### Task 07 — Registrar routers no app
 
