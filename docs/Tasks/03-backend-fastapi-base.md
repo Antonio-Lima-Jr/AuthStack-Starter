@@ -61,19 +61,19 @@ Não implementar nesta spec:
 
 ### Task 03 — Implementar `backend/app/main.py`
 
-- [ ] Criar função factory `create_app() -> FastAPI`.
-- [ ] Configurar `FastAPI` usando `settings.app_name`.
-- [ ] Configurar versão inicial `0.1.0`.
-- [ ] Configurar Swagger em `/api/docs`.
-- [ ] Configurar OpenAPI em `/api/openapi.json`.
-- [ ] Criar `app = create_app()`.
-- [ ] Implementar endpoint `GET /health`.
-- [ ] Implementar endpoint `GET /api/health`.
-- [ ] Implementar endpoint `GET /api/info`.
-- [ ] Fazer `/health` retornar `{"status": "ok"}`.
-- [ ] Fazer `/api/health` retornar `{"status": "ok"}`.
-- [ ] Fazer `/api/info` retornar pelo menos `app_name` e `app_env`.
-- [ ] Não implementar regra de negócio em `main.py`.
+- [x] Criar função factory `create_app() -> FastAPI`.
+- [x] Configurar `FastAPI` usando `settings.app_name`.
+- [x] Configurar versão inicial `0.1.0`.
+- [x] Configurar Swagger em `/api/docs`.
+- [x] Configurar OpenAPI em `/api/openapi.json`.
+- [x] Criar `app = create_app()`.
+- [x] Implementar endpoint `GET /health`.
+- [x] Implementar endpoint `GET /api/health`.
+- [x] Implementar endpoint `GET /api/info`.
+- [x] Fazer `/health` retornar `{"status": "ok"}`.
+- [x] Fazer `/api/health` retornar `{"status": "ok"}`.
+- [x] Fazer `/api/info` retornar pelo menos `app_name` e `app_env`.
+- [x] Não implementar regra de negócio em `main.py`.
 
 ### Task 04 — Configurar CORS inicial
 

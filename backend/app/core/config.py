@@ -8,6 +8,7 @@ class Settings(BaseSettings):
 
     app_env: str = "local"
     app_name: str = "PDV Distribuidora"
+    app_version: str = "0.1.0"
 
     backend_host: str = "backend"
     backend_port: int = 8000

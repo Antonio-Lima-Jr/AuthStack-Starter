@@ -1,26 +1,32 @@
-"""FastAPI application entrypoint placeholder."""
-
-import logging
-from math import log
-
-logging.basicConfig(level=logging.INFO)
+"""FastAPI application entrypoint."""
 
 from fastapi import FastAPI
 
-app = FastAPI(title="PDV Distribuidora API")
+from app.core.config import settings
 
-@app.get("/")
-def health_check():
-    """Health check endpoint."""
-    logging.info("Health check requested")
-    return {"status": "ok"}
 
-from .core.config import settings  # noqa: E402
+def create_app() -> FastAPI:
+    """Create and configure the FastAPI application."""
+    app = FastAPI(
+        title=settings.app_name,
+        version=settings.app_version,
+        docs_url="/api/docs",
+        openapi_url="/api/openapi.json",
+    )
 
-@app.get("/config")
-def get_config():
-    """Endpoint to retrieve current configuration settings."""
-    logging.info("Retrieving configuration settings")
-    data = settings.model_dump()
-    data.pop("keycloak_client_secret", None)
-    return data
+    @app.get("/health", tags=["health"])
+    def api_health() -> dict[str, str]:
+        return {"status": "ok"}
+
+    @app.get("/info", tags=["info"])
+    def api_info() -> dict[str, str]:
+        return {
+            "app_name": settings.app_name,
+            "app_env": settings.app_env,
+            "app_version": settings.app_version,
+        }
+
+    return app
+
+
+app = create_app()

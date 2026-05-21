@@ -17,4 +17,5 @@ services:
       - ../backend:/app
     environment:
       APP_ENV: development
+      APP_VERSION: ${APP_VERSION:-0.1.0}
       DEBUGPY_ENABLED: "true"

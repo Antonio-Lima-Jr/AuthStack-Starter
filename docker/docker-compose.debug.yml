@@ -17,6 +17,7 @@ services:
     environment:
       DEBUGPY_ENABLED: "true"
       APP_ENV: development
+      APP_VERSION: ${APP_VERSION:-0.1.0}
     ports:
       - "${BACKEND_PORT:-8000}:8000"
       - "${BACKEND_DEBUG_PORT:-5678}:5678"
