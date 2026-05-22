@@ -87,7 +87,7 @@ frontend/src/app/core/services/api.service.ts
 Criar:
 
 ```text
-frontend/src/app/core/interceptors/api.interceptor.ts
+frontend/src/app/core/interceptors/auth.interceptor.ts
 ```
 
 ### Conceito de pronto

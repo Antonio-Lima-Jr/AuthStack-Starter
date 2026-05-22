@@ -15,3 +15,7 @@ class ExternalServiceError(AppError):
 
 class AuthorizationError(AppError):
     """Raised when a backend authorization check denies an operation."""
+
+
+class AuthenticationError(AppError):
+    """Raised when authentication or session validation fails."""

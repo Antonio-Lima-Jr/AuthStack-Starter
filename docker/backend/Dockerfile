@@ -13,7 +13,7 @@ COPY backend/alembic.ini ./
 
 EXPOSE 18080
 
-CMD exec gunicorn app.main:app -k uvicorn_worker.UvicornWorker --workers "${BACKEND_WORKERS:-4}" --bind "0.0.0.0:${BACKEND_PORT:-18080}" --access-logfile - --error-logfile -
+CMD alembic upgrade head && exec gunicorn app.main:app -k uvicorn_worker.UvicornWorker --workers "${BACKEND_WORKERS:-4}" --bind "0.0.0.0:${BACKEND_PORT:-18080}" --access-logfile - --error-logfile -
 
 FROM runtime AS dev
 

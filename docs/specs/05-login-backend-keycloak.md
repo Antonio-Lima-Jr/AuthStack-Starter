@@ -199,7 +199,7 @@ Esses itens devem ser tratados em specs futuras, principalmente:
 ```text
 1. Usuário acessa o Angular.
 2. Angular exibe a tela de login.
-3. Angular envia username/password para POST /api/auth/login.
+3. Angular envia username/password para POST /api/v1/auth/login.
 4. FastAPI chama o Keycloak.
 5. Keycloak valida as credenciais.
 6. Keycloak retorna access_token, refresh_token e id_token, se configurado.
@@ -234,7 +234,7 @@ Esses itens devem ser tratados em specs futuras, principalmente:
 O refresh pode acontecer de duas formas:
 
 1. Sob demanda, quando uma rota protegida detectar access token expirado.
-2. Via endpoint explícito `POST /api/auth/refresh`.
+2. Via endpoint explícito `POST /api/v1/auth/refresh`.
 
 Fluxo:
 
@@ -250,7 +250,7 @@ Fluxo:
 ### 7.4 Logout
 
 ```text
-1. Angular chama POST /api/auth/logout.
+1. Angular chama POST /api/v1/auth/logout.
 2. O navegador envia o cookie pdv_session_id.
 3. FastAPI localiza a sessão.
 4. FastAPI revoga a sessão local preenchendo revoked_at.
@@ -300,12 +300,12 @@ document.cookie
 Permitido:
 
 ```typescript
-this.http.get('/api/auth/me', { withCredentials: true })
+this.http.get('/api/v1/auth/me', { withCredentials: true })
 ```
 
 ## 9. Endpoints esperados
 
-### 9.1 POST `/api/auth/login`
+### 9.1 POST `/api/v1/auth/login`
 
 Autentica usuário no Keycloak e cria sessão local.
 
@@ -339,7 +339,7 @@ Efeitos colaterais:
 - envia cookie HTTP-only `pdv_session_id`;
 - registra `created_at`, `last_used_at`, `ip_address` e `user_agent`.
 
-### 9.2 GET `/api/auth/me`
+### 9.2 GET `/api/v1/auth/me`
 
 Retorna o usuário autenticado pela sessão atual.
 
@@ -361,7 +361,7 @@ Sem sessão válida:
 401 Unauthorized
 ```
 
-### 9.3 POST `/api/auth/refresh`
+### 9.3 POST `/api/v1/auth/refresh`
 
 Renova os tokens do Keycloak usando a sessão local.
 
@@ -379,7 +379,7 @@ Sem sessão válida ou refresh expirado:
 401 Unauthorized
 ```
 
-### 9.4 POST `/api/auth/logout`
+### 9.4 POST `/api/v1/auth/logout`
 
 Encerra a sessão local.
 
@@ -442,7 +442,7 @@ Adicionar ao backend:
 
 ```env
 KEYCLOAK_BASE_URL=http://keycloak:8080
-KEYCLOAK_REALM=pdv-local
+KEYCLOAK_REALM=pdv-distribuidora
 KEYCLOAK_CLIENT_ID=pdv-backend
 KEYCLOAK_CLIENT_SECRET=change-me
 AUTH_SESSION_COOKIE_NAME=pdv_session_id
@@ -461,7 +461,7 @@ Segredos reais não devem ser versionados.
 Realm:
 
 ```text
-pdv-local
+pdv-distribuidora
 ```
 
 Client:
@@ -498,7 +498,7 @@ O frontend deve:
 - nunca chamar o Keycloak diretamente;
 - nunca armazenar access_token, refresh_token ou id_token;
 - usar `withCredentials` nas chamadas HTTP quando necessário;
-- consultar `/api/auth/me` ao iniciar a aplicação;
+- consultar `/api/v1/auth/me` ao iniciar a aplicação;
 - proteger rotas privadas com AuthGuard;
 - tratar erro 401 redirecionando para login;
 - tratar erro 403 preparando base para permissões futuras;
@@ -592,9 +592,9 @@ Cobrir com pytest:
 - Keycloak indisponível;
 - criação de sessão local;
 - cookie HTTP-only criado no login;
-- `/api/auth/me` com sessão válida;
-- `/api/auth/me` sem sessão;
-- `/api/auth/me` com sessão revogada;
+- `/api/v1/auth/me` com sessão válida;
+- `/api/v1/auth/me` sem sessão;
+- `/api/v1/auth/me` com sessão revogada;
 - refresh com sessão válida;
 - refresh com refresh token inválido/expirado;
 - logout revoga sessão;
@@ -625,7 +625,7 @@ Esta spec estará pronta quando:
 - o FastAPI salvar os tokens do Keycloak vinculados à sessão;
 - o navegador receber apenas cookie HTTP-only com `pdv_session_id`;
 - o Angular não receber nem manipular tokens;
-- `/api/auth/me` retornar o usuário logado com sessão válida;
+- `/api/v1/auth/me` retornar o usuário logado com sessão válida;
 - rotas protegidas bloquearem usuários sem sessão;
 - logout revogar sessão local e remover cookie;
 - refresh renovar tokens quando possível;

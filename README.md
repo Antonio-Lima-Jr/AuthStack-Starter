@@ -154,6 +154,19 @@ URLs principais com `NGINX_PORT=80`:
 - Backend healthcheck: `http://localhost/api/v1/health`
 - Keycloak: `http://localhost/auth/`
 
+### Login local
+
+O fluxo de autenticação é `Angular -> FastAPI -> Keycloak`. O Angular chama apenas o backend em `/api/v1/auth/*` e recebe somente o cookie HTTP-only `pdv_session_id`; tokens do Keycloak ficam no backend.
+
+Credencial inicial de desenvolvimento:
+
+```text
+usuario: admin
+senha: admin123
+```
+
+Se o volume do PostgreSQL/Keycloak já tiver sido criado antes do import do realm, recrie o ambiente local para importar `docker/keycloak/realm/pdv-distribuidora-realm.json`.
+
 ## Execução local do backend com venv
 
 Para desenvolvimento direto do backend fora do container, crie uma `.venv` local dentro de `backend/`, instale o pacote em modo editável com as dependências de desenvolvimento e execute o FastAPI com `uvicorn`:

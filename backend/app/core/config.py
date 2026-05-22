@@ -24,6 +24,13 @@ class Settings(BaseSettings):
     keycloak_realm: str = "pdv-distribuidora"
     keycloak_client_id: str = "pdv-backend"
     keycloak_client_secret: str = "change-me"
+    keycloak_base_url: str = "http://keycloak:8080/auth"
+
+    auth_session_cookie_name: str = "pdv_session_id"
+    auth_session_cookie_secure: bool = False
+    auth_session_cookie_samesite: str = "lax"
+    auth_session_ttl_minutes: int = 480
+    auth_token_encryption_key: str = "change-me"
 
     backup_dir: str = "/app/storage/backups"
     log_dir: str = "/app/storage/logs"

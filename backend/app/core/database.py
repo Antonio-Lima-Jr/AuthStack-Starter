@@ -1,6 +1,25 @@
-"""Database infrastructure placeholder.
+"""Database infrastructure for the FastAPI backend."""
 
-This module will own SQLAlchemy engine/session configuration and database
-connection lifecycle. It intentionally does not create an engine yet because
-Spec 03 only needs the FastAPI base without persistence behavior.
-"""
+from collections.abc import Generator
+
+from sqlalchemy import create_engine
+from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
+
+from app.core.config import settings
+
+
+class Base(DeclarativeBase):
+    """Base class for SQLAlchemy ORM models."""
+
+
+engine = create_engine(settings.database_url, pool_pre_ping=True)
+SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
+
+
+def get_db() -> Generator[Session]:
+    """Yield one database session per request."""
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()

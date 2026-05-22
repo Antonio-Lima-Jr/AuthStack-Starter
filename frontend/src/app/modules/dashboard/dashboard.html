@@ -4,7 +4,12 @@
       <p class="eyebrow">PDV local-first</p>
       <h1>PDV Distribuidora de Bebidas</h1>
     </div>
-    <a routerLink="/login" class="login-link">Login</a>
+    <div class="user-actions">
+      @if (user(); as currentUser) {
+        <span>{{ currentUser.name || currentUser.username }}</span>
+      }
+      <button type="button" class="login-link" (click)="logout()">Sair</button>
+    </div>
   </header>
 
   <section class="status-strip" aria-label="Estado do backend">

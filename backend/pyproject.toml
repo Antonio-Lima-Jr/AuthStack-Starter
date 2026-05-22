@@ -5,12 +5,14 @@ description = "Backend FastAPI local-first para PDV Distribuidora"
 requires-python = ">=3.12"
 dependencies = [
   "alembic",
+  "cryptography",
   "fastapi",
   "gunicorn",
   "httpx",
   "psycopg[binary]",
   "pydantic",
   "pydantic-settings",
+  "PyJWT[crypto]",
   "python-multipart",
   "sqlalchemy",
   "uvicorn-worker",

@@ -38,7 +38,7 @@ Conceito de pronto:
 
 - módulo `auth` criado;
 - router registrado na aplicação;
-- prefixo `/api/auth` funcionando;
+- prefixo interno `/v1/auth` funcionando e acesso público via `/api/v1/auth`;
 - estrutura segue o padrão modular do backend;
 - aplicação continua subindo sem erro.
 
@@ -83,7 +83,7 @@ Variáveis necessárias:
 
 ```env
 KEYCLOAK_BASE_URL=http://keycloak:8080
-KEYCLOAK_REALM=pdv-local
+KEYCLOAK_REALM=pdv-distribuidora
 KEYCLOAK_CLIENT_ID=pdv-backend
 KEYCLOAK_CLIENT_SECRET=change-me
 AUTH_SESSION_COOKIE_NAME=pdv_session_id
@@ -247,7 +247,7 @@ Conceito de pronto:
 
 ---
 
-### Task 9 — Implementar POST `/api/auth/login`
+### Task 9 — Implementar POST `/api/v1/auth/login`
 
 Criar endpoint de login.
 
@@ -323,7 +323,7 @@ Conceito de pronto:
 
 ---
 
-### Task 12 — Implementar GET `/api/auth/me`
+### Task 12 — Implementar GET `/api/v1/auth/me`
 
 Criar endpoint para retornar usuário logado.
 
@@ -338,7 +338,7 @@ Conceito de pronto:
 
 ---
 
-### Task 13 — Implementar POST `/api/auth/refresh`
+### Task 13 — Implementar POST `/api/v1/auth/refresh`
 
 Criar endpoint para renovar tokens da sessão atual.
 
@@ -366,7 +366,7 @@ Conceito de pronto:
 
 ---
 
-### Task 14 — Implementar POST `/api/auth/logout`
+### Task 14 — Implementar POST `/api/v1/auth/logout`
 
 Criar endpoint de logout.
 
@@ -397,7 +397,7 @@ Criar ou adaptar uma rota simples protegida por `get_current_user`.
 Exemplo:
 
 ```text
-GET /api/auth/protected-check
+GET /api/v1/auth/protected-check
 ```
 
 Conceito de pronto:
@@ -492,7 +492,7 @@ Conceito de pronto:
 
 - aplicação sabe quando usuário está logado;
 - dados do usuário ficam disponíveis para layout/menu;
-- recarregar a página chama `/api/auth/me`;
+- recarregar a página chama `/api/v1/auth/me`;
 - estado é limpo no logout;
 - nenhum token é salvo no estado.
 
@@ -541,7 +541,7 @@ Adicionar ação de logout no layout principal ou área autenticada.
 
 Conceito de pronto:
 
-- botão de sair chama `/api/auth/logout`;
+- botão de sair chama `/api/v1/auth/logout`;
 - estado local é limpo;
 - usuário volta para `/login`;
 - cookie é removido pelo backend.
@@ -555,7 +555,7 @@ Conceito de pronto:
 Garantir que o ambiente local possua:
 
 ```text
-realm: pdv-local
+realm: pdv-distribuidora
 client: pdv-backend
 roles:
   - ADMIN_DONO
@@ -716,9 +716,9 @@ A etapa estará pronta quando:
 - FastAPI criar sessão local no banco;
 - tokens ficarem apenas no backend;
 - navegador receber somente `pdv_session_id` em cookie HTTP-only;
-- `/api/auth/me` funcionar;
-- `/api/auth/refresh` funcionar;
-- `/api/auth/logout` funcionar;
+- `/api/v1/auth/me` funcionar;
+- `/api/v1/auth/refresh` funcionar;
+- `/api/v1/auth/logout` funcionar;
 - rota protegida bloquear usuário sem sessão;
 - testes principais de backend passarem;
 - testes principais de frontend passarem;

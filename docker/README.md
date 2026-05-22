@@ -69,6 +69,19 @@ docker compose -f docker-compose.yml logs -f
 docker compose -f docker-compose.yml down
 ```
 
+## Login local
+
+O login da aplicação usa o fluxo `Angular -> FastAPI -> Keycloak`.
+
+- Aplicação: `http://localhost/`
+- Auth API via Nginx: `http://localhost/api/v1/auth/*`
+- Realm local: `pdv-distribuidora`
+- Client local: `pdv-backend`
+- Usuário dev: `admin`
+- Senha dev: `admin123`
+
+O realm é importado de `docker/keycloak/realm/pdv-distribuidora-realm.json`. Se o volume local do Keycloak já existir, recrie o ambiente para que o import do realm seja aplicado.
+
 ## Escopo desta etapa
 
 Nesta etapa, os arquivos servem como placeholders estruturais. A implementacao funcional do ambiente local fica para a proxima spec.

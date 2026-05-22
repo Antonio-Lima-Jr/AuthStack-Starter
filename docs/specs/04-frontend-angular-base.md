@@ -83,7 +83,7 @@ frontend/
         guards/
           auth.guard.ts
         interceptors/
-          api.interceptor.ts
+          auth.interceptor.ts
         services/
           api.service.ts
         layout/
@@ -176,12 +176,12 @@ import { provideRouter } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 
 import { routes } from './app.routes';
-import { apiInterceptor } from './core/interceptors/api.interceptor';
+import { authInterceptor } from './core/interceptors/auth.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
-    provideHttpClient(withInterceptors([apiInterceptor])),
+    provideHttpClient(withInterceptors([authInterceptor])),
   ],
 };
 ```
@@ -224,13 +224,13 @@ export class ApiService {
 Arquivo:
 
 ```text
-frontend/src/app/core/interceptors/api.interceptor.ts
+frontend/src/app/core/interceptors/auth.interceptor.ts
 ```
 
 ```typescript
 import { HttpInterceptorFn } from '@angular/common/http';
 
-export const apiInterceptor: HttpInterceptorFn = (request, next) => {
+export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const clonedRequest = request.clone({
     withCredentials: true,
   });

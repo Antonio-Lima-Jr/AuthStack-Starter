@@ -17,7 +17,13 @@
         <p class="form-error" role="alert">Informe usuário e senha para continuar.</p>
       }
 
-      <button type="submit">Entrar</button>
+      @if (loginError()) {
+        <p class="form-error" role="alert">{{ loginError() }}</p>
+      }
+
+      <button type="submit" [disabled]="loading()">
+        {{ loading() ? 'Entrando...' : 'Entrar' }}
+      </button>
     </form>
 
     <a routerLink="/" class="secondary-link">Voltar ao painel</a>
