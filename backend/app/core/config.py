@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     app_version: str = "0.1.0"
 
     backend_host: str = "backend"
-    backend_port: int = 8000
+    backend_port: int = 18080
 
     postgres_host: str = "postgres"
     postgres_port: int = 5432

@@ -35,7 +35,7 @@ O arquivo `.vscode/launch.json` inclui um attach para `debugpy` na porta `5678`.
 O container backend precisa iniciar com algo semelhante a:
 
 ```bash
-python -m debugpy --listen 0.0.0.0:5678 -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+python -m debugpy --listen 0.0.0.0:5678 -m uvicorn app.main:app --host 0.0.0.0 --port 18080 --reload
 ```
 
 ## 4. Path mapping

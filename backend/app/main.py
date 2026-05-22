@@ -9,10 +9,10 @@ from app.modules.routers import register_module_routers
 DEV_CORS_ORIGINS = [
     "http://localhost",
     "http://localhost:4200",
-    "http://localhost:8000",
+    "http://localhost:18080",
     "http://127.0.0.1",
     "http://127.0.0.1:4200",
-    "http://127.0.0.1:8000",
+    "http://127.0.0.1:18080",
 ]
 
 
@@ -38,10 +38,14 @@ def create_app() -> FastAPI:
     register_module_routers(app)
 
     @app.get("/health", tags=["health"])
+    def root_health() -> dict[str, str]:
+        return {"status": "ok"}
+
+    @app.get("/api/health", tags=["health"])
     def api_health() -> dict[str, str]:
         return {"status": "ok"}
 
-    @app.get("/info", tags=["info"])
+    @app.get("/api/info", tags=["info"])
     def api_info() -> dict[str, str]:
         return {
             "app_name": settings.app_name,

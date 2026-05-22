@@ -45,10 +45,6 @@ O ambiente deve subir os seguintes serviços:
 - `postgres`
 - `keycloak`
 
-Também deve existir um serviço opcional:
-
-- `backend-debug`
-
 O objetivo desta etapa é permitir iniciar a infraestrutura local com:
 
 ```bash
@@ -60,7 +56,7 @@ E iniciar o backend em modo debug com:
 
 ```bash
 cd docker
-docker compose --profile debug up --build backend-debug
+docker compose -f docker-compose.yml -f docker-compose.debug.yml up --build
 ```
 
 ---
@@ -107,7 +103,7 @@ COMPOSE_PROJECT_NAME=pdv_distribuidora
 NGINX_PORT=80
 
 BACKEND_HOST=backend
-BACKEND_PORT=8000
+BACKEND_PORT=18080
 BACKEND_DEBUG_PORT=5678
 BACKEND_RELOAD=true
 
@@ -192,7 +188,7 @@ RUN pip install -e ".[dev]"
 
 COPY backend /app/backend
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "18080", "--reload"]
 ```
 
 ---
@@ -251,7 +247,7 @@ O Compose deve:
 - declarar explicitamente `environment` em todos os serviços;
 - usar network `pdv_network`;
 - usar volume nomeado para PostgreSQL;
-- ter profile `debug` para o serviço `backend-debug`.
+- ter `docker-compose.debug.yml` como override para debug do serviço `backend`.
 
 Modelo esperado:
 
@@ -285,7 +281,7 @@ services:
       dockerfile: docker/backend/Dockerfile
     container_name: pdv_backend
     ports:
-      - "${BACKEND_PORT}:8000"
+      - "${BACKEND_PORT}:18080"
     volumes:
       - ../backend:/app/backend
       - ../storage:/app/storage
@@ -305,50 +301,6 @@ services:
       BACKUP_DIR: ${BACKUP_DIR}
       LOG_DIR: ${LOG_DIR}
       PRINT_DIR: ${PRINT_DIR}
-    depends_on:
-      - postgres
-      - keycloak
-    networks:
-      - pdv_network
-
-  backend-debug:
-    profiles:
-      - debug
-    build:
-      context: ..
-      dockerfile: docker/backend/Dockerfile
-    container_name: pdv_backend_debug
-    ports:
-      - "${BACKEND_PORT}:8000"
-      - "${BACKEND_DEBUG_PORT}:5678"
-    volumes:
-      - ../backend:/app/backend
-      - ../storage:/app/storage
-    environment:
-      APP_ENV: ${APP_ENV}
-      APP_NAME: ${APP_NAME}
-      BACKEND_DEBUG_PORT: ${BACKEND_DEBUG_PORT}
-      POSTGRES_HOST: ${POSTGRES_HOST}
-      POSTGRES_PORT: ${POSTGRES_PORT}
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      KEYCLOAK_HOST: ${KEYCLOAK_HOST}
-      KEYCLOAK_PORT: ${KEYCLOAK_PORT}
-      KEYCLOAK_REALM: ${KEYCLOAK_REALM}
-      KEYCLOAK_CLIENT_ID: ${KEYCLOAK_CLIENT_ID}
-      KEYCLOAK_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET}
-      BACKUP_DIR: ${BACKUP_DIR}
-      LOG_DIR: ${LOG_DIR}
-      PRINT_DIR: ${PRINT_DIR}
-    command: >
-      python -m debugpy
-      --listen 0.0.0.0:5678
-      --wait-for-client
-      -m uvicorn app.main:app
-      --host 0.0.0.0
-      --port 8000
-      --reload
     depends_on:
       - postgres
       - keycloak
@@ -426,7 +378,7 @@ O Nginx deve rotear:
 
 ```text
 /      -> frontend:4200
-/api   -> backend:8000
+/api   -> backend:18080
 /auth  -> keycloak:8080
 ```
 
@@ -451,7 +403,7 @@ server {
     }
 
     location /api/ {
-        proxy_pass http://backend:8000/;
+        proxy_pass http://backend:18080/;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
@@ -509,7 +461,7 @@ Esta spec estará pronta quando:
 - `http://localhost` apontar para o frontend via Nginx;
 - `http://localhost/api/health` apontar para o backend;
 - `http://localhost/auth` apontar para o Keycloak;
-- `backend-debug` puder ser iniciado com profile `debug`;
+- `docker-compose.debug.yml` puder iniciar o backend com `debugpy`;
 - porta `5678` estiver disponível para attach do VS Code;
 - todos os serviços declararem explicitamente suas variáveis em `environment`;
 - `docker/.env.example` estiver atualizado;

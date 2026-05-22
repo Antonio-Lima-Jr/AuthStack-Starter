@@ -12,6 +12,10 @@ __pycache__/
 .ruff_cache/
 .venv/
 venv/
+build/
+*.egg-info/
+*.egg
+dist/
 
 # Node / Angular
 node_modules/

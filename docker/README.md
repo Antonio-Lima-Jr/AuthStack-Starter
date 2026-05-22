@@ -23,6 +23,51 @@ Preparar a base para subir o ambiente local com Docker Compose, mantendo fronten
 - O arquivo `docker/.env.example` deve ser versionado.
 - Cada servico do Compose deve declarar explicitamente suas variaveis em `environment`.
 - O Compose desta V1 deve permanecer dentro da pasta `docker/`.
+- O backend usa `gunicorn` com `uvicorn-worker` no comando padrão do container.
+- O modo debug usa `uvicorn --reload` com `debugpy` para permitir attach do VS Code.
+
+## Comandos principais
+
+Crie o `.env` local:
+
+```bash
+cp .env.example .env
+```
+
+Suba o ambiente padrão:
+
+```bash
+cd docker
+docker compose -f docker-compose.yml up --build
+```
+
+Suba o ambiente em background:
+
+```bash
+cd docker
+docker compose -f docker-compose.yml up -d --build
+```
+
+Build de produção do backend:
+
+```bash
+docker build -f docker/backend/Dockerfile --target production -t pdv-backend:production .
+```
+
+Debug do backend com override:
+
+```bash
+cd docker
+docker compose -f docker-compose.yml -f docker-compose.debug.yml up --build
+```
+
+Logs e parada:
+
+```bash
+cd docker
+docker compose -f docker-compose.yml logs -f
+docker compose -f docker-compose.yml down
+```
 
 ## Escopo desta etapa
 

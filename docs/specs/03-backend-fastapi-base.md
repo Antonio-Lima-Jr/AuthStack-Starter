@@ -121,7 +121,7 @@ class Settings(BaseSettings):
     app_name: str = "PDV Distribuidora"
 
     backend_host: str = "backend"
-    backend_port: int = 8000
+    backend_port: int = 18080
 
     postgres_host: str = "postgres"
     postgres_port: int = 5432
@@ -327,7 +327,7 @@ def test_api_info() -> None:
 Rodar local dentro do container:
 
 ```bash
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+uvicorn app.main:app --host 0.0.0.0 --port 18080 --reload
 ```
 
 Rodar testes:
@@ -348,7 +348,7 @@ Rodar debug:
 
 ```bash
 cd docker
-docker compose --profile debug up --build backend-debug
+docker compose -f docker-compose.yml -f docker-compose.debug.yml up --build
 ```
 
 ---

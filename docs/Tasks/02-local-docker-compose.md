@@ -75,7 +75,6 @@ Criar serviços:
 
 - `nginx`;
 - `backend`;
-- `backend-debug`;
 - `frontend`;
 - `postgres`;
 - `keycloak`.
@@ -96,7 +95,7 @@ Configurar rotas:
 
 ```text
 /      -> frontend:4200
-/api   -> backend:8000
+/api   -> backend:18080
 /auth  -> keycloak:8080
 ```
 
@@ -115,7 +114,7 @@ Atualizar scripts de start, debug, stop, logs e reset.
 ### Conceito de pronto
 
 - `start.sh` executa Compose normal.
-- `start-debug.sh` executa Compose com profile debug.
+- `start-debug.sh` executa Compose com `docker-compose.debug.yml`.
 - `stop.sh` derruba containers.
 - `logs.sh` acompanha logs.
 - `reset-local.sh` remove volumes e sobe novamente.
@@ -149,11 +148,11 @@ Rodar:
 
 ```bash
 cd docker
-docker compose --profile debug up --build backend-debug
+docker compose -f docker-compose.yml -f docker-compose.debug.yml up --build
 ```
 
 ### Conceito de pronto
 
-- Container `backend-debug` sobe.
+- Backend sobe com `debugpy` usando `docker-compose.debug.yml`.
 - Porta `5678` fica aberta.
 - VS Code consegue anexar ao processo.

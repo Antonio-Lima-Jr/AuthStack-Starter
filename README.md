@@ -43,6 +43,177 @@ cd docker
 docker compose up --build
 ```
 
+## Guia Docker Compose
+
+Antes de subir o ambiente pela primeira vez, crie o arquivo local de ambiente a partir do exemplo:
+
+```bash
+cp docker/.env.example docker/.env
+```
+
+### Build padrão
+
+O build padrão usa o backend com `gunicorn` e `uvicorn-worker`, PostgreSQL, Keycloak, frontend e Nginx:
+
+```bash
+cd docker
+docker compose -f docker-compose.yml up --build
+```
+
+Para rodar em background:
+
+```bash
+cd docker
+docker compose -f docker-compose.yml up -d --build
+```
+
+O mesmo fluxo pode ser executado pelo script:
+
+```bash
+./scripts/dev/start.sh
+```
+
+### Build de produção do backend
+
+Para buildar apenas a imagem de produção do backend, use o target `production` do Dockerfile:
+
+```bash
+docker build -f docker/backend/Dockerfile --target production -t pdv-backend:production .
+```
+
+Para buildar pelo Compose usando o serviço padrão:
+
+```bash
+cd docker
+docker compose -f docker-compose.yml build backend
+```
+
+O container padrão do backend sobe com:
+
+```bash
+gunicorn app.main:app -k uvicorn_worker.UvicornWorker --workers "${BACKEND_WORKERS:-4}" --bind "0.0.0.0:${BACKEND_PORT:-18080}" --access-logfile - --error-logfile -
+```
+
+### Build de desenvolvimento e debug
+
+Para debug com `debugpy`, `uvicorn --reload` e volume local do backend, use o override de debug:
+
+```bash
+cd docker
+docker compose -f docker-compose.yml -f docker-compose.debug.yml up --build
+```
+
+Ou use o script:
+
+```bash
+./scripts/dev/start-debug.sh
+```
+
+Depois, no VS Code, use a configuração `Python: Attach FastAPI backend in Docker`.
+
+### Logs, status e parada
+
+Para acompanhar logs:
+
+```bash
+cd docker
+docker compose -f docker-compose.yml logs -f
+```
+
+Ou:
+
+```bash
+./scripts/dev/logs.sh
+```
+
+Para validar a configuração final do Compose:
+
+```bash
+docker compose -f docker/docker-compose.yml config
+docker compose -f docker/docker-compose.yml -f docker/docker-compose.debug.yml config
+```
+
+Para parar o ambiente:
+
+```bash
+cd docker
+docker compose -f docker-compose.yml down
+```
+
+Ou:
+
+```bash
+./scripts/dev/stop.sh
+```
+
+URLs principais com `NGINX_PORT=80`:
+
+- Aplicação: `http://localhost/`
+- Backend Swagger UI: `http://localhost/api/docs`
+- Backend OpenAPI JSON: `http://localhost/api/openapi.json`
+- Backend healthcheck: `http://localhost/api/health`
+- Keycloak: `http://localhost/auth/`
+
+## Execução local do backend com venv
+
+Para desenvolvimento direto do backend fora do container, crie uma `.venv` local dentro de `backend/`, instale o pacote em modo editável com as dependências de desenvolvimento e execute o FastAPI com `uvicorn`:
+
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+uvicorn app.main:app --host 127.0.0.1 --port 18080 --reload
+```
+
+Em novos terminais, basta reativar o ambiente antes de rodar comandos do backend:
+
+```bash
+cd backend
+source .venv/bin/activate
+uvicorn app.main:app --host 127.0.0.1 --port 18080 --reload
+```
+
+No Windows puro, prefira o comando com `uvicorn` para desenvolvimento. Para testar `gunicorn`, use Linux, macOS, WSL ou Docker.
+
+Com a `.venv` ativa, os comandos de validação do backend podem ser executados localmente:
+
+```bash
+pytest
+ruff check .
+ruff format --check .
+mypy app
+alembic current
+```
+
+Para conferir se o caminho da aplicação está correto antes de subir o servidor:
+
+```bash
+python -c "from app.main import app; print(app)"
+```
+
+## Execução robusta do backend
+
+Para simular localmente uma execução mais próxima de produção em Linux, macOS ou WSL, use `gunicorn` com o worker ASGI do pacote `uvicorn-worker`:
+
+```bash
+cd backend
+source .venv/bin/activate
+gunicorn app.main:app -k uvicorn_worker.UvicornWorker --workers 4 --bind 127.0.0.1:18080 --log-level debug --access-logfile -
+```
+
+Para expor a API na rede local, como em um cenário de implantação local-first:
+
+```bash
+gunicorn app.main:app -k uvicorn_worker.UvicornWorker --workers 4 --bind 0.0.0.0:18080 --access-logfile - --error-logfile -
+```
+
+Com a aplicação ativa, acesse:
+
+- Healthcheck: `http://localhost:18080/api/health`
+- Documentação FastAPI: `http://localhost:18080/api/docs`
+- OpenAPI JSON: `http://localhost:18080/api/openapi.json`
+
 ## Fluxo de debug
 
 O backend deve ser preparado para debug no container com VS Code e `debugpy`, usando configuração de attach prevista em `.vscode/` e `.devcontainer/`.

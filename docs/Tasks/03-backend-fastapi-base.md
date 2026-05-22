@@ -166,9 +166,9 @@ Não implementar nesta spec:
 ### Task 10 — Validar backend em debug
 
 - [ ] Garantir que `debugpy` está disponível para o backend.
-- [ ] Garantir que o serviço `backend-debug` existe no Compose.
-- [ ] Garantir que `backend-debug` expõe porta `5678`.
-- [ ] Rodar `cd docker && docker compose --profile debug up --build backend-debug`.
+- [ ] Garantir que `docker-compose.debug.yml` sobrescreve o serviço `backend`.
+- [ ] Garantir que o override de debug expõe porta `5678`.
+- [ ] Rodar `cd docker && docker compose -f docker-compose.yml -f docker-compose.debug.yml up --build`.
 - [ ] Confirmar que `debugpy` aguarda conexão.
 - [ ] Confirmar que VS Code anexa na porta `5678`.
 - [ ] Confirmar path mapping entre `backend/` local e `/app/backend`.
@@ -215,7 +215,7 @@ Não implementar nesta spec:
 - [ ] Validar manualmente `GET /api/health`.
 - [ ] Validar manualmente `GET /api/info`.
 - [ ] Validar manualmente `/api/docs`.
-- [ ] Rodar `cd docker && docker compose --profile debug up --build backend-debug`.
+- [ ] Rodar `cd docker && docker compose -f docker-compose.yml -f docker-compose.debug.yml up --build`.
 - [ ] Validar attach do VS Code na porta `5678`.
 - [ ] Rodar `git diff -- backend docs/Tasks/03-backend-fastapi-base.md docker`.
 - [ ] Revisar o diff contra `docs/codex/code-review.md`.
