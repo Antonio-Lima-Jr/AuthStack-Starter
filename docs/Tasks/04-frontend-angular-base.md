@@ -12,10 +12,10 @@ Criar projeto Angular dentro de `frontend/`.
 
 ### Conceito de pronto
 
-- `package.json` existe.
-- `angular.json` existe.
-- `src/main.ts` existe.
-- Projeto compila.
+- [x] `package.json` existe.
+- [x] `angular.json` existe.
+- [x] `src/main.ts` existe.
+- [x] Projeto compila.
 
 ---
 
@@ -25,10 +25,10 @@ Criar estrutura definida na spec.
 
 ### Conceito de pronto
 
-- `core/` existe.
-- `shared/` existe.
-- `modules/` existe.
-- Módulos de negócio previstos existem.
+- [x] `core/` existe.
+- [x] `shared/` existe.
+- [x] `modules/` existe.
+- [x] Módulos de negócio previstos existem.
 
 ---
 
@@ -47,9 +47,9 @@ Com rotas:
 
 ### Conceito de pronto
 
-- `/login` abre tela de login placeholder.
-- `/` abre dashboard placeholder.
-- rota inválida redireciona para `/`.
+- [x] `/login` abre tela de login placeholder.
+- [x] `/` abre dashboard placeholder.
+- [x] rota inválida redireciona para `/`.
 
 ---
 
@@ -59,9 +59,9 @@ Adicionar router e HttpClient.
 
 ### Conceito de pronto
 
-- App usa `provideRouter`.
-- App usa `provideHttpClient`.
-- Interceptor inicial está registrado, se aplicável.
+- [x] App usa `provideRouter`.
+- [x] App usa `provideHttpClient`.
+- [x] Interceptor inicial está registrado, se aplicável.
 
 ---
 
@@ -75,10 +75,10 @@ frontend/src/app/core/services/api.service.ts
 
 ### Conceito de pronto
 
-- Serviço usa `/api` como base.
-- Serviço possui método `getHealth`.
-- Serviço possui método `getInfo`.
-- Serviço não chama Keycloak diretamente.
+- [x] Serviço usa `/api` como base.
+- [x] Serviço possui método `getHealth`.
+- [x] Serviço possui método `getInfo`.
+- [x] Serviço não chama Keycloak diretamente.
 
 ---
 
@@ -92,9 +92,9 @@ frontend/src/app/core/interceptors/api.interceptor.ts
 
 ### Conceito de pronto
 
-- Interceptor existe.
-- Requisições usam `withCredentials: true`.
-- Estrutura está pronta para tratar 401 e 403 no futuro.
+- [x] Interceptor existe.
+- [x] Requisições usam `withCredentials: true`.
+- [x] Estrutura está pronta para tratar 401 e 403 no futuro.
 
 ---
 
@@ -108,9 +108,9 @@ frontend/src/app/core/auth/auth.service.ts
 
 ### Conceito de pronto
 
-- `AuthService` existe.
-- Métodos `login`, `logout` e `isAuthenticated` existem.
-- Login real não é implementado ainda.
+- [x] `AuthService` existe.
+- [x] Métodos `login`, `logout` e `isAuthenticated` existem.
+- [x] Login real não é implementado ainda.
 
 ---
 
@@ -120,9 +120,9 @@ Criar componente de login.
 
 ### Conceito de pronto
 
-- Tela `/login` existe.
-- A tela informa que o login será via backend.
-- A tela não chama Keycloak diretamente.
+- [x] Tela `/login` existe.
+- [x] A tela informa que o login será via backend.
+- [x] A tela não chama Keycloak diretamente.
 
 ---
 
@@ -132,10 +132,10 @@ Criar componente de dashboard.
 
 ### Conceito de pronto
 
-- Dashboard existe.
-- Mostra nome do sistema.
-- Lista módulos futuros do PDV.
-- Pode chamar `/api/v1/info` ou `/api/v1/health`, se simples.
+- [x] Dashboard existe.
+- [x] Mostra nome do sistema.
+- [x] Lista módulos futuros do PDV.
+- [x] Pode chamar `/api/v1/info` ou `/api/v1/health`, se simples.
 
 ---
 
@@ -150,9 +150,9 @@ docker compose up --build frontend
 
 ### Conceito de pronto
 
-- Container do frontend sobe.
-- Angular escuta em `0.0.0.0`.
-- Frontend abre pela porta definida.
+- [x] Container do frontend sobe.
+- [x] Angular escuta em `0.0.0.0`.
+- [x] Frontend abre pela porta definida.
 
 ---
 
@@ -167,6 +167,6 @@ docker compose up --build
 
 ### Conceito de pronto
 
-- `http://localhost` abre frontend via Nginx.
-- `/api/v1/health` continua funcionando via Nginx.
-- Frontend não tenta acessar Keycloak diretamente.
+- [x] `http://localhost` abre frontend via Nginx.
+- [x] `/api/v1/health` continua funcionando via Nginx.
+- [x] Frontend não tenta acessar Keycloak diretamente.

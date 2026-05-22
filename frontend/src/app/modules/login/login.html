@@ -1,0 +1,25 @@
+<main class="login-shell">
+  <section class="login-panel" aria-labelledby="login-title">
+    <div class="login-heading">
+      <p class="eyebrow">PDV Distribuidora</p>
+      <h1 id="login-title">Acesso do operador</h1>
+      <p>Login real será feito pelo backend FastAPI.</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="submit()" class="login-form">
+      <label for="username">Usuário</label>
+      <input id="username" type="text" formControlName="username" autocomplete="username" />
+
+      <label for="password">Senha</label>
+      <input id="password" type="password" formControlName="password" autocomplete="current-password" />
+
+      @if (showValidation()) {
+        <p class="form-error" role="alert">Informe usuário e senha para continuar.</p>
+      }
+
+      <button type="submit">Entrar</button>
+    </form>
+
+    <a routerLink="/" class="secondary-link">Voltar ao painel</a>
+  </section>
+</main>

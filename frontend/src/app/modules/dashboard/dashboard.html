@@ -1,0 +1,49 @@
+<main class="dashboard-shell">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">PDV local-first</p>
+      <h1>PDV Distribuidora de Bebidas</h1>
+    </div>
+    <a routerLink="/login" class="login-link">Login</a>
+  </header>
+
+  <section class="status-strip" aria-label="Estado do backend">
+    @switch (status()) {
+      @case ('loading') {
+        <span class="status-dot loading"></span>
+        <strong>Conectando ao backend</strong>
+      }
+      @case ('ready') {
+        <span class="status-dot ready"></span>
+        <strong>Backend conectado</strong>
+      }
+      @case ('error') {
+        <span class="status-dot error"></span>
+        <strong>Backend indisponível</strong>
+      }
+    }
+    <span>Ambiente: {{ environmentLabel() }}</span>
+    <span>Versão: {{ appVersion() }}</span>
+  </section>
+
+  <section class="module-section" aria-labelledby="modules-title">
+    <div class="section-heading">
+      <h2 id="modules-title">Módulos da V1</h2>
+      <p>Base inicial para evoluir venda, caixa, estoque e operação local.</p>
+    </div>
+
+    <div class="module-grid">
+      @for (module of modules; track module.name) {
+        <article class="module-card">
+          <div>
+            <h3>{{ module.name }}</h3>
+            <p>{{ module.description }}</p>
+          </div>
+          <span [class.ready-badge]="module.status === 'base'">
+            {{ module.status === 'base' ? 'Base' : 'Próximo' }}
+          </span>
+        </article>
+      }
+    </div>
+  </section>
+</main>
