@@ -139,86 +139,86 @@ Não implementar nesta spec:
 
 ### Task 08 — Criar testes de health
 
-- [ ] Criar `backend/tests/test_health.py`.
-- [ ] Usar `fastapi.testclient.TestClient`.
-- [ ] Testar `GET /health`.
-- [ ] Testar `GET /v1/health`.
-- [ ] Testar `GET /v1/info`.
-- [ ] Validar status code `200` para os endpoints mínimos.
-- [ ] Validar payload `{"status": "ok"}` em `/health`.
-- [ ] Validar payload `{"status": "ok"}` em `/v1/health`.
-- [ ] Validar presença de `app_name` em `/v1/info`.
-- [ ] Validar presença de `app_env` em `/v1/info`.
-- [ ] Adicionar teste para `/v1/docs` ou `/v1/openapi.json` quando a configuração estiver pronta.
-- [ ] Não criar testes dependentes de banco, Keycloak ou internet.
+- [x] Criar `backend/tests/test_health.py`.
+- [x] Usar `fastapi.testclient.TestClient`.
+- [x] Testar `GET /health`.
+- [x] Testar `GET /v1/health`.
+- [x] Testar `GET /v1/info`.
+- [x] Validar status code `200` para os endpoints mínimos.
+- [x] Validar payload `{"status": "ok"}` em `/health`.
+- [x] Validar payload `{"status": "ok"}` em `/v1/health`.
+- [x] Validar presença de `app_name` em `/v1/info`.
+- [x] Validar presença de `app_env` em `/v1/info`.
+- [x] Adicionar teste para `/v1/docs` ou `/v1/openapi.json` quando a configuração estiver pronta.
+- [x] Não criar testes dependentes de banco, Keycloak ou internet.
 
 ### Task 09 — Validar backend no Docker
 
-- [ ] Garantir que o Dockerfile do backend instala as dependências da Spec 03.
-- [ ] Garantir que o comando do container carrega `app.main:app`.
-- [ ] Rodar `cd docker && docker compose up --build backend`.
-- [ ] Confirmar que o backend sobe no container.
-- [ ] Confirmar que Uvicorn carrega `app.main:app`.
-- [ ] Confirmar que `GET /v1/health` responde no container.
-- [ ] Registrar qualquer ajuste necessário para a Spec 02/Compose.
-- [ ] Não validar frontend nesta task.
+- [x] Garantir que o Dockerfile do backend instala as dependências da Spec 03.
+- [x] Garantir que o comando do container carrega `app.main:app`.
+- [x] Rodar `cd docker && docker compose up --build backend`.
+- [x] Confirmar que o backend sobe no container.
+- [x] Confirmar que Gunicorn com `uvicorn_worker.UvicornWorker` carrega `app.main:app`.
+- [x] Confirmar que `GET /v1/health` responde no container.
+- [x] Registrar qualquer ajuste necessário para a Spec 02/Compose.
+- [x] Não validar frontend nesta task.
 
 ### Task 10 — Validar backend em debug
 
-- [ ] Garantir que `debugpy` está disponível para o backend.
-- [ ] Garantir que `docker-compose.debug.yml` sobrescreve o serviço `backend`.
-- [ ] Garantir que o override de debug expõe porta `5678`.
-- [ ] Rodar `cd docker && docker compose -f docker-compose.yml -f docker-compose.debug.yml up --build`.
-- [ ] Confirmar que `debugpy` aguarda conexão.
-- [ ] Confirmar que VS Code anexa na porta `5678`.
-- [ ] Confirmar path mapping entre `backend/` local e `/app/backend`.
+- [x] Garantir que `debugpy` está disponível para o backend.
+- [x] Garantir que `docker-compose.debug.yml` sobrescreve o serviço `backend`.
+- [x] Garantir que o override de debug expõe porta `5678`.
+- [x] Rodar `cd docker && docker compose -f docker-compose.yml -f docker-compose.debug.yml up --build`.
+- [x] Confirmar que `debugpy` escuta conexões na porta `5678`.
+- [ ] Confirmar manualmente que VS Code anexa na porta `5678`.
+- [x] Confirmar path mapping entre `backend/` local e `/app/backend`.
 - [ ] Validar breakpoint em arquivo do backend quando o container estiver rodando.
 
 ---
 
 ## Critérios de aceite
 
-- [ ] Backend FastAPI inicia no container.
-- [ ] `app = create_app()` existe em `backend/app/main.py`.
-- [ ] `/health` responde.
-- [ ] `/v1/health` responde.
-- [ ] `/v1/info` responde.
-- [ ] `/v1/docs` abre Swagger.
-- [ ] `/v1/openapi.json` expõe o schema OpenAPI.
-- [ ] Configurações são lidas por variáveis de ambiente.
-- [ ] Backend não depende de arquivo `.env` local.
-- [ ] `database_url` existe em `Settings`.
-- [ ] `pyproject.toml` prevê dependências runtime e dev da Spec 03.
-- [ ] Testes mínimos de health passam.
-- [ ] Backend roda em modo normal via Docker.
-- [ ] Backend roda em modo debug com `debugpy`.
+- [x] Backend FastAPI inicia no container.
+- [x] `app = create_app()` existe em `backend/app/main.py`.
+- [x] `/health` responde.
+- [x] `/v1/health` responde.
+- [x] `/v1/info` responde.
+- [x] `/v1/docs` abre Swagger.
+- [x] `/v1/openapi.json` expõe o schema OpenAPI.
+- [x] Configurações são lidas por variáveis de ambiente.
+- [x] Backend não depende de arquivo `.env` local.
+- [x] `database_url` existe em `Settings`.
+- [x] `pyproject.toml` prevê dependências runtime e dev da Spec 03.
+- [x] Testes mínimos de health passam.
+- [x] Backend roda em modo normal via Docker.
+- [x] Backend roda em modo debug com `debugpy`.
 - [ ] VS Code consegue anexar ao backend em execução.
-- [ ] Código continua organizado em `app/core` e `app/modules`.
-- [ ] Routers placeholder aparecem no Swagger.
-- [ ] Nenhuma regra de negócio complexa foi implementada.
-- [ ] Login real, autorização real e integração real com Keycloak permanecem fora desta spec.
-- [ ] Frontend continua sem acessar Keycloak diretamente.
+- [x] Código continua organizado em `app/core` e `app/modules`.
+- [x] Routers placeholder aparecem no Swagger.
+- [x] Nenhuma regra de negócio complexa foi implementada.
+- [x] Login real, autorização real e integração real com Keycloak permanecem fora desta spec.
+- [x] Frontend continua sem acessar Keycloak diretamente.
 
 ---
 
 ## Test plan
 
-- [ ] Rodar `git status --short` antes de iniciar para identificar alterações pré-existentes.
-- [ ] Rodar `cd backend && pytest`.
-- [ ] Rodar `cd backend && ruff check .`.
-- [ ] Rodar `cd backend && ruff format --check .`.
-- [ ] Rodar `cd backend && mypy app`.
+- [x] Rodar `git status --short` antes de iniciar para identificar alterações pré-existentes.
+- [x] Rodar `cd backend && pytest`.
+- [x] Rodar `cd backend && ruff check .`.
+- [x] Rodar `cd backend && ruff format --check .`.
+- [x] Rodar `cd backend && mypy app`.
 - [ ] Rodar `cd backend && alembic current` se Alembic estiver configurado o suficiente nesta etapa.
-- [ ] Rodar `cd docker && docker compose config`.
-- [ ] Rodar `cd docker && docker compose up --build backend`.
-- [ ] Validar manualmente `GET /health`.
-- [ ] Validar manualmente `GET /v1/health`.
-- [ ] Validar manualmente `GET /v1/info`.
-- [ ] Validar manualmente `/v1/docs`.
-- [ ] Rodar `cd docker && docker compose -f docker-compose.yml -f docker-compose.debug.yml up --build`.
+- [x] Rodar `cd docker && docker compose config`.
+- [x] Rodar `cd docker && docker compose up --build backend`.
+- [x] Validar manualmente `GET /health`.
+- [x] Validar manualmente `GET /v1/health`.
+- [x] Validar manualmente `GET /v1/info`.
+- [x] Validar manualmente `/v1/docs`.
+- [x] Rodar `cd docker && docker compose -f docker-compose.yml -f docker-compose.debug.yml up --build`.
 - [ ] Validar attach do VS Code na porta `5678`.
-- [ ] Rodar `git diff -- backend docs/Tasks/03-backend-fastapi-base.md docker`.
-- [ ] Revisar o diff contra `docs/codex/code-review.md`.
+- [x] Rodar `git diff -- backend docs/Tasks/03-backend-fastapi-base.md docker`.
+- [x] Revisar o diff contra `docs/codex/code-review.md`.
 
 ---
 
