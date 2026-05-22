@@ -459,7 +459,7 @@ Esta spec estará pronta quando:
 - frontend iniciar;
 - Nginx iniciar;
 - `http://localhost` apontar para o frontend via Nginx;
-- `http://localhost/api/health` apontar para o backend;
+- `http://localhost/api/v1/health` apontar para o backend;
 - `http://localhost/auth` apontar para o Keycloak;
 - `docker-compose.debug.yml` puder iniciar o backend com `debugpy`;
 - porta `5678` estiver disponível para attach do VS Code;

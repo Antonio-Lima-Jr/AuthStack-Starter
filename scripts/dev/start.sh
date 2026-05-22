@@ -19,8 +19,9 @@ echo "Ambiente local iniciado em background."
 echo
 echo "Links acessiveis:"
 echo "- Aplicacao via Nginx: ${BASE_URL}/"
-echo "- Backend Swagger UI: ${BASE_URL}/api/docs"
-echo "- Backend OpenAPI JSON: ${BASE_URL}/api/openapi.json"
+echo "- Backend Swagger UI: ${BASE_URL}/api/v1/docs"
+echo "- Backend OpenAPI JSON: ${BASE_URL}/api/v1/openapi.json"
+echo "- Backend Healthcheck: ${BASE_URL}/api/v1/health"
 echo "- Keycloak: ${BASE_URL}/auth/"
 echo
 echo "Logs:"

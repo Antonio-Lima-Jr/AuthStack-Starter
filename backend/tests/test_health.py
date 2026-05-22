@@ -15,19 +15,19 @@ def test_root_health_returns_ok() -> None:
     assert response.json() == {"status": "ok"}
 
 
-def test_api_health_returns_ok() -> None:
+def test_v1_health_returns_ok() -> None:
     client = TestClient(create_app())
 
-    response = client.get("/api/health")
+    response = client.get("/v1/health")
 
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
 
 
-def test_api_info_returns_application_metadata() -> None:
+def test_v1_info_returns_application_metadata() -> None:
     client = TestClient(create_app())
 
-    response = client.get("/api/info")
+    response = client.get("/v1/info")
 
     assert response.status_code == 200
     assert response.json()["app_name"]
@@ -35,13 +35,14 @@ def test_api_info_returns_application_metadata() -> None:
     assert response.json()["app_version"] == settings.app_version
 
 
-def test_api_docs_and_openapi_are_configured() -> None:
+def test_v1_docs_and_openapi_are_configured() -> None:
     client = TestClient(create_app())
 
-    docs_response = client.get("/api/docs")
-    openapi_response = client.get("/api/openapi.json")
+    docs_response = client.get("/v1/docs")
+    openapi_response = client.get("/v1/openapi.json")
 
     assert docs_response.status_code == 200
+    assert "openapi.json" in docs_response.text
     assert openapi_response.status_code == 200
     assert openapi_response.json()["info"]["version"] == settings.app_version
 
@@ -50,7 +51,7 @@ def test_development_cors_allows_local_frontend_origin() -> None:
     client = TestClient(create_app())
 
     response = client.options(
-        "/api/health",
+        "/v1/health",
         headers={
             "Origin": "http://localhost:4200",
             "Access-Control-Request-Method": "GET",

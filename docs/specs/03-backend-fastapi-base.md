@@ -171,6 +171,8 @@ Implementar:
 ```python
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.openapi.docs import get_swagger_ui_html
+from starlette.responses import HTMLResponse
 
 from app.core.config import settings
 
@@ -179,8 +181,8 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title=settings.app_name,
         version="0.1.0",
-        docs_url="/api/docs",
-        openapi_url="/api/openapi.json",
+        docs_url=None,
+        openapi_url="/v1/openapi.json",
     )
 
     app.add_middleware(
@@ -195,12 +197,19 @@ def create_app() -> FastAPI:
     def root_health() -> dict[str, str]:
         return {"status": "ok"}
 
-    @app.get("/api/health", tags=["health"])
-    def api_health() -> dict[str, str]:
+    @app.get("/v1/docs", include_in_schema=False)
+    def swagger_docs() -> HTMLResponse:
+        return get_swagger_ui_html(
+            openapi_url="openapi.json",
+            title=f"{settings.app_name} - Swagger UI",
+        )
+
+    @app.get("/v1/health", tags=["health"])
+    def v1_health() -> dict[str, str]:
         return {"status": "ok"}
 
-    @app.get("/api/info", tags=["info"])
-    def info() -> dict[str, str]:
+    @app.get("/v1/info", tags=["info"])
+    def v1_info() -> dict[str, str]:
         return {
             "app_name": settings.app_name,
             "app_env": settings.app_env,
@@ -307,14 +316,14 @@ def test_health() -> None:
 
 
 def test_api_health() -> None:
-    response = client.get("/api/health")
+    response = client.get("/v1/health")
 
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
 
 
 def test_api_info() -> None:
-    response = client.get("/api/info")
+    response = client.get("/v1/info")
 
     assert response.status_code == 200
     assert "app_name" in response.json()
@@ -359,9 +368,9 @@ Esta spec estará pronta quando:
 
 - backend FastAPI iniciar no container;
 - `/health` responder;
-- `/api/health` responder;
-- `/api/info` responder;
-- `/api/docs` abrir a documentação Swagger;
+- `/v1/health` responder;
+- `/v1/info` responder;
+- `/v1/docs` abrir a documentação Swagger;
 - configurações forem lidas por variáveis de ambiente;
 - `pyproject.toml` existir e instalar dependências;
 - testes mínimos passarem;

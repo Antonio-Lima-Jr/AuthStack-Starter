@@ -60,6 +60,6 @@ gunicorn app.main:app -k uvicorn_worker.UvicornWorker --workers 4 --bind 127.0.0
 
 Endpoints úteis:
 
-- `http://localhost:18080/api/health`
-- `http://localhost:18080/api/docs`
-- `http://localhost:18080/api/openapi.json`
+- `http://localhost:18080/v1/health`
+- `http://localhost:18080/v1/docs`
+- `http://localhost:18080/v1/openapi.json`

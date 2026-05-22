@@ -2,6 +2,8 @@
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.openapi.docs import get_swagger_ui_html
+from starlette.responses import HTMLResponse
 
 from app.core.config import settings
 from app.modules.routers import register_module_routers
@@ -21,8 +23,8 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title=settings.app_name,
         version=settings.app_version,
-        docs_url="/api/docs",
-        openapi_url="/api/openapi.json",
+        docs_url=None,
+        openapi_url="/v1/openapi.json",
     )
 
     # Initial development-only CORS. Tighten before production; authorization
@@ -35,23 +37,30 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
-    register_module_routers(app)
-
     @app.get("/health", tags=["health"])
     def root_health() -> dict[str, str]:
         return {"status": "ok"}
 
-    @app.get("/api/health", tags=["health"])
-    def api_health() -> dict[str, str]:
+    @app.get("/v1/docs", include_in_schema=False)
+    def swagger_docs() -> HTMLResponse:
+        return get_swagger_ui_html(
+            openapi_url="openapi.json",
+            title=f"{settings.app_name} - Swagger UI",
+        )
+
+    @app.get("/v1/health", tags=["health"])
+    def v1_health() -> dict[str, str]:
         return {"status": "ok"}
 
-    @app.get("/api/info", tags=["info"])
-    def api_info() -> dict[str, str]:
+    @app.get("/v1/info", tags=["info"])
+    def v1_info() -> dict[str, str]:
         return {
             "app_name": settings.app_name,
             "app_env": settings.app_env,
             "app_version": settings.app_version,
         }
+
+    register_module_routers(app)
 
     return app
 

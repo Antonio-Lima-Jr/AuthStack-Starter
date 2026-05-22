@@ -149,9 +149,9 @@ Ou:
 URLs principais com `NGINX_PORT=80`:
 
 - Aplicação: `http://localhost/`
-- Backend Swagger UI: `http://localhost/api/docs`
-- Backend OpenAPI JSON: `http://localhost/api/openapi.json`
-- Backend healthcheck: `http://localhost/api/health`
+- Backend Swagger UI: `http://localhost/api/v1/docs`
+- Backend OpenAPI JSON: `http://localhost/api/v1/openapi.json`
+- Backend healthcheck: `http://localhost/api/v1/health`
 - Keycloak: `http://localhost/auth/`
 
 ## Execução local do backend com venv
@@ -210,9 +210,9 @@ gunicorn app.main:app -k uvicorn_worker.UvicornWorker --workers 4 --bind 0.0.0.0
 
 Com a aplicação ativa, acesse:
 
-- Healthcheck: `http://localhost:18080/api/health`
-- Documentação FastAPI: `http://localhost:18080/api/docs`
-- OpenAPI JSON: `http://localhost:18080/api/openapi.json`
+- Healthcheck: `http://localhost:18080/v1/health`
+- Documentação FastAPI: `http://localhost:18080/v1/docs`
+- OpenAPI JSON: `http://localhost:18080/v1/openapi.json`
 
 ## Fluxo de debug
 

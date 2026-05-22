@@ -64,15 +64,15 @@ Não implementar nesta spec:
 - [x] Criar função factory `create_app() -> FastAPI`.
 - [x] Configurar `FastAPI` usando `settings.app_name`.
 - [x] Configurar versão inicial `0.1.0`.
-- [x] Configurar Swagger em `/api/docs`.
-- [x] Configurar OpenAPI em `/api/openapi.json`.
+- [x] Configurar Swagger em `/v1/docs`.
+- [x] Configurar OpenAPI em `/v1/openapi.json`.
 - [x] Criar `app = create_app()`.
 - [x] Implementar endpoint `GET /health`.
-- [x] Implementar endpoint `GET /api/health`.
-- [x] Implementar endpoint `GET /api/info`.
+- [x] Implementar endpoint `GET /v1/health`.
+- [x] Implementar endpoint `GET /v1/info`.
 - [x] Fazer `/health` retornar `{"status": "ok"}`.
-- [x] Fazer `/api/health` retornar `{"status": "ok"}`.
-- [x] Fazer `/api/info` retornar pelo menos `app_name` e `app_env`.
+- [x] Fazer `/v1/health` retornar `{"status": "ok"}`.
+- [x] Fazer `/v1/info` retornar pelo menos `app_name` e `app_env`.
 - [x] Não implementar regra de negócio em `main.py`.
 
 ### Task 04 — Configurar CORS inicial
@@ -131,7 +131,7 @@ Não implementar nesta spec:
 
 - [x] Importar routers dos módulos em `backend/app/main.py` ou agregador equivalente.
 - [x] Registrar routers no app criado por `create_app()`.
-- [x] Garantir que endpoints dos módulos aparecem em `/api/docs`.
+- [x] Garantir que endpoints dos módulos aparecem em `/v1/docs`.
 - [x] Evitar imports circulares.
 - [x] Manter registro dos routers explícito e legível.
 - [x] Não registrar módulo inexistente ou fora do escopo da Spec 03.
@@ -142,14 +142,14 @@ Não implementar nesta spec:
 - [ ] Criar `backend/tests/test_health.py`.
 - [ ] Usar `fastapi.testclient.TestClient`.
 - [ ] Testar `GET /health`.
-- [ ] Testar `GET /api/health`.
-- [ ] Testar `GET /api/info`.
+- [ ] Testar `GET /v1/health`.
+- [ ] Testar `GET /v1/info`.
 - [ ] Validar status code `200` para os endpoints mínimos.
 - [ ] Validar payload `{"status": "ok"}` em `/health`.
-- [ ] Validar payload `{"status": "ok"}` em `/api/health`.
-- [ ] Validar presença de `app_name` em `/api/info`.
-- [ ] Validar presença de `app_env` em `/api/info`.
-- [ ] Adicionar teste para `/api/docs` ou `/api/openapi.json` quando a configuração estiver pronta.
+- [ ] Validar payload `{"status": "ok"}` em `/v1/health`.
+- [ ] Validar presença de `app_name` em `/v1/info`.
+- [ ] Validar presença de `app_env` em `/v1/info`.
+- [ ] Adicionar teste para `/v1/docs` ou `/v1/openapi.json` quando a configuração estiver pronta.
 - [ ] Não criar testes dependentes de banco, Keycloak ou internet.
 
 ### Task 09 — Validar backend no Docker
@@ -159,7 +159,7 @@ Não implementar nesta spec:
 - [ ] Rodar `cd docker && docker compose up --build backend`.
 - [ ] Confirmar que o backend sobe no container.
 - [ ] Confirmar que Uvicorn carrega `app.main:app`.
-- [ ] Confirmar que `GET /api/health` responde no container.
+- [ ] Confirmar que `GET /v1/health` responde no container.
 - [ ] Registrar qualquer ajuste necessário para a Spec 02/Compose.
 - [ ] Não validar frontend nesta task.
 
@@ -181,10 +181,10 @@ Não implementar nesta spec:
 - [ ] Backend FastAPI inicia no container.
 - [ ] `app = create_app()` existe em `backend/app/main.py`.
 - [ ] `/health` responde.
-- [ ] `/api/health` responde.
-- [ ] `/api/info` responde.
-- [ ] `/api/docs` abre Swagger.
-- [ ] `/api/openapi.json` expõe o schema OpenAPI.
+- [ ] `/v1/health` responde.
+- [ ] `/v1/info` responde.
+- [ ] `/v1/docs` abre Swagger.
+- [ ] `/v1/openapi.json` expõe o schema OpenAPI.
 - [ ] Configurações são lidas por variáveis de ambiente.
 - [ ] Backend não depende de arquivo `.env` local.
 - [ ] `database_url` existe em `Settings`.
@@ -212,9 +212,9 @@ Não implementar nesta spec:
 - [ ] Rodar `cd docker && docker compose config`.
 - [ ] Rodar `cd docker && docker compose up --build backend`.
 - [ ] Validar manualmente `GET /health`.
-- [ ] Validar manualmente `GET /api/health`.
-- [ ] Validar manualmente `GET /api/info`.
-- [ ] Validar manualmente `/api/docs`.
+- [ ] Validar manualmente `GET /v1/health`.
+- [ ] Validar manualmente `GET /v1/info`.
+- [ ] Validar manualmente `/v1/docs`.
 - [ ] Rodar `cd docker && docker compose -f docker-compose.yml -f docker-compose.debug.yml up --build`.
 - [ ] Validar attach do VS Code na porta `5678`.
 - [ ] Rodar `git diff -- backend docs/Tasks/03-backend-fastapi-base.md docker`.

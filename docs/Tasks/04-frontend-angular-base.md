@@ -135,7 +135,7 @@ Criar componente de dashboard.
 - Dashboard existe.
 - Mostra nome do sistema.
 - Lista módulos futuros do PDV.
-- Pode chamar `/api/info` ou `/api/health`, se simples.
+- Pode chamar `/api/v1/info` ou `/api/v1/health`, se simples.
 
 ---
 
@@ -168,5 +168,5 @@ docker compose up --build
 ### Conceito de pronto
 
 - `http://localhost` abre frontend via Nginx.
-- `/api/health` continua funcionando via Nginx.
+- `/api/v1/health` continua funcionando via Nginx.
 - Frontend não tenta acessar Keycloak diretamente.

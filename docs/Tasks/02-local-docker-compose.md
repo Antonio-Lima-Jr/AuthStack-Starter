@@ -102,7 +102,7 @@ Configurar rotas:
 ### Conceito de pronto
 
 - `http://localhost` encaminha para frontend.
-- `http://localhost/api/health` encaminha para backend.
+- `http://localhost/api/v1/health` encaminha para backend.
 - `http://localhost/auth` encaminha para Keycloak.
 
 ---

@@ -70,7 +70,7 @@ def test_module_router_is_registered_on_application(
 def test_module_routes_are_exposed_in_openapi_schema() -> None:
     client = TestClient(create_app())
 
-    response = client.get("/api/openapi.json")
+    response = client.get("/v1/openapi.json")
     paths = response.json()["paths"]
 
     assert response.status_code == 200
