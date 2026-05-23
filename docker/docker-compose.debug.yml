@@ -12,6 +12,7 @@ services:
       DEBUGPY_ENABLED: "true"
       APP_ENV: development
       APP_VERSION: ${APP_VERSION:-0.1.0}
+      API_PUBLIC_PREFIX: ${API_PUBLIC_PREFIX:-/api}
     ports:
       - "${BACKEND_PORT:-18080}:18080"
       - "${BACKEND_DEBUG_PORT:-5678}:5678"

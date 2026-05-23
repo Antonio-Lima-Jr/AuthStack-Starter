@@ -44,7 +44,9 @@ def test_v1_docs_and_openapi_are_configured() -> None:
     assert docs_response.status_code == 200
     assert "openapi.json" in docs_response.text
     assert openapi_response.status_code == 200
-    assert openapi_response.json()["info"]["version"] == settings.app_version
+    openapi_schema = openapi_response.json()
+    assert openapi_schema["info"]["version"] == settings.app_version
+    assert openapi_schema["servers"] == [{"url": settings.api_public_prefix}]
 
 
 def test_development_cors_allows_local_frontend_origin() -> None:

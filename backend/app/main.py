@@ -20,11 +20,16 @@ DEV_CORS_ORIGINS = [
 
 def create_app() -> FastAPI:
     """Create and configure the FastAPI application."""
+    openapi_servers = []
+    if settings.api_public_prefix:
+        openapi_servers.append({"url": settings.api_public_prefix})
+
     app = FastAPI(
         title=settings.app_name,
         version=settings.app_version,
         docs_url=None,
         openapi_url="/v1/openapi.json",
+        servers=openapi_servers,
     )
 
     # Initial development-only CORS. Tighten before production; authorization

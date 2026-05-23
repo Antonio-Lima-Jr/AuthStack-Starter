@@ -12,6 +12,7 @@ class Settings(BaseSettings):
 
     backend_host: str = "backend"
     backend_port: int = 18080
+    api_public_prefix: str = "/api"
 
     postgres_host: str = "postgres"
     postgres_port: int = 5432
