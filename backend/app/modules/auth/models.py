@@ -53,4 +53,4 @@ class AuthSession(Base):
         nullable=True,
     )
 
-    user: Mapped["User"] = relationship("User", back_populates="auth_sessions")
+    user: Mapped[User] = relationship("User", back_populates="auth_sessions")

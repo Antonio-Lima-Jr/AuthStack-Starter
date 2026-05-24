@@ -35,7 +35,7 @@ describe('ApiService', () => {
   it('calls backend info through the nginx api prefix and v1 version', () => {
     httpClient.get.mockReturnValue(
       of({
-        app_name: 'PDV Distribuidora',
+        app_name: 'AuthStack Starter',
         app_env: 'local',
         app_version: '0.1.0',
       }),

@@ -12,5 +12,6 @@ class AuthenticatedUserResponse(BaseModel):
     name: str | None = None
     email: str | None = None
     roles: list[str]
+    permissions: list[str]
 
     model_config = ConfigDict(from_attributes=True)

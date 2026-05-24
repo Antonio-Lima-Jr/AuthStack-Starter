@@ -1,17 +1,25 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../../core/auth/auth.service';
 import { ApiInfoResponse, ApiService } from '../../core/services/api.service';
 
-interface BusinessModule {
+interface StarterModule {
   name: string;
   description: string;
-  status: 'base' | 'next';
+  status: 'ready' | 'example';
 }
 
 @Component({
   selector: 'app-dashboard',
+  imports: [RouterLink],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,36 +34,26 @@ export class Dashboard implements OnInit {
   protected readonly user = this.auth.user;
   protected readonly appVersion = computed(() => this.appInfo()?.app_version ?? '0.1.0');
   protected readonly environmentLabel = computed(() => this.appInfo()?.app_env ?? 'local');
-  protected readonly modules: BusinessModule[] = [
+  protected readonly modules: StarterModule[] = [
     {
-      name: 'PDV e vendas',
-      description: 'Venda de balcão, retirada e pedidos registrados manualmente.',
-      status: 'next',
+      name: 'Autenticação',
+      description: 'Login via backend, sessão HTTP-only e integração Keycloak.',
+      status: 'ready',
     },
     {
-      name: 'Caixa',
-      description: 'Abertura, fechamento e conferência da operação diária.',
-      status: 'next',
+      name: 'RBAC mínimo',
+      description: 'Roles e permissões calculadas no backend para proteger APIs.',
+      status: 'ready',
     },
     {
-      name: 'Produtos e estoque',
-      description: 'Cadastro de itens, preços e movimentações de estoque.',
-      status: 'next',
+      name: 'Auditoria',
+      description: 'Eventos básicos para login, logout, refresh e ações protegidas.',
+      status: 'ready',
     },
     {
-      name: 'Clientes e delivery',
-      description: 'Clientes, endereços e entregas simples para a V1.',
-      status: 'next',
-    },
-    {
-      name: 'Vasilhame',
-      description: 'Controle futuro de retornáveis Coca-Cola.',
-      status: 'next',
-    },
-    {
-      name: 'Relatórios',
-      description: 'Indicadores básicos da operação local.',
-      status: 'base',
+      name: 'Tasks',
+      description: 'CRUD de exemplo para demonstrar uma feature protegida.',
+      status: 'example',
     },
   ];
 

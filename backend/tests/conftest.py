@@ -1,9 +1,11 @@
 """Shared pytest fixtures."""
 
 from collections.abc import Generator
+from typing import Any
 
+import httpx
 import pytest
-from fastapi.testclient import TestClient
+from fastapi import FastAPI
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
@@ -13,6 +15,45 @@ from app.core.keycloak import KeycloakClient, KeycloakIdentity, KeycloakTokenSet
 from app.core.security import TokenCipher
 from app.main import create_app
 from app.modules.auth.router import get_keycloak_client, get_token_cipher
+
+
+class LocalASGIClient:
+    """Small synchronous test client backed by httpx ASGITransport."""
+
+    def __init__(self, app: FastAPI) -> None:
+        self.app = app
+        self.cookies = httpx.Cookies()
+
+    def get(self, url: str, **kwargs: Any) -> httpx.Response:
+        return self.request("GET", url, **kwargs)
+
+    def post(self, url: str, **kwargs: Any) -> httpx.Response:
+        return self.request("POST", url, **kwargs)
+
+    def patch(self, url: str, **kwargs: Any) -> httpx.Response:
+        return self.request("PATCH", url, **kwargs)
+
+    def delete(self, url: str, **kwargs: Any) -> httpx.Response:
+        return self.request("DELETE", url, **kwargs)
+
+    def options(self, url: str, **kwargs: Any) -> httpx.Response:
+        return self.request("OPTIONS", url, **kwargs)
+
+    def request(self, method: str, url: str, **kwargs: Any) -> httpx.Response:
+        import asyncio
+
+        async def send() -> httpx.Response:
+            transport = httpx.ASGITransport(app=self.app)
+            async with httpx.AsyncClient(
+                transport=transport,
+                base_url="http://testserver",
+                cookies=self.cookies,
+            ) as client:
+                response = await client.request(method, url, **kwargs)
+                self.cookies.update(client.cookies)
+                return response
+
+        return asyncio.run(send())
 
 
 class FakeKeycloakClient(KeycloakClient):
@@ -65,8 +106,8 @@ class FakeKeycloakClient(KeycloakClient):
             subject="kc-admin-sub",
             username=username,
             name="Administrador Local",
-            email="admin@pdv.local",
-            roles=["ADMIN_DONO"],
+            email="admin@authstack.local",
+            roles=["ADMIN"],
         )
 
 
@@ -96,15 +137,20 @@ def fake_keycloak() -> FakeKeycloakClient:
 def client(
     db_session: Session,
     fake_keycloak: FakeKeycloakClient,
-) -> Generator[TestClient]:
+) -> Generator[LocalASGIClient]:
     app = create_app()
 
-    def override_get_db() -> Generator[Session]:
+    async def override_get_db() -> Generator[Session]:
         yield db_session
 
-    app.dependency_overrides[get_db] = override_get_db
-    app.dependency_overrides[get_keycloak_client] = lambda: fake_keycloak
-    app.dependency_overrides[get_token_cipher] = lambda: TokenCipher("test-secret")
+    async def override_get_keycloak_client() -> FakeKeycloakClient:
+        return fake_keycloak
 
-    with TestClient(app) as test_client:
-        yield test_client
+    async def override_get_token_cipher() -> TokenCipher:
+        return TokenCipher("test-secret")
+
+    app.dependency_overrides[get_db] = override_get_db
+    app.dependency_overrides[get_keycloak_client] = override_get_keycloak_client
+    app.dependency_overrides[get_token_cipher] = override_get_token_cipher
+
+    yield LocalASGIClient(app)

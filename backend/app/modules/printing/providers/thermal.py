@@ -1,1 +1,0 @@
-"""Thermal printing provider placeholder."""

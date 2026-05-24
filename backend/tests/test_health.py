@@ -1,13 +1,12 @@
 """Tests for base health and metadata endpoints."""
 
-from fastapi.testclient import TestClient
-
 from app.core.config import settings
 from app.main import create_app
+from tests.conftest import LocalASGIClient
 
 
 def test_root_health_returns_ok() -> None:
-    client = TestClient(create_app())
+    client = LocalASGIClient(create_app())
 
     response = client.get("/health")
 
@@ -16,7 +15,7 @@ def test_root_health_returns_ok() -> None:
 
 
 def test_v1_health_returns_ok() -> None:
-    client = TestClient(create_app())
+    client = LocalASGIClient(create_app())
 
     response = client.get("/v1/health")
 
@@ -25,7 +24,7 @@ def test_v1_health_returns_ok() -> None:
 
 
 def test_v1_info_returns_application_metadata() -> None:
-    client = TestClient(create_app())
+    client = LocalASGIClient(create_app())
 
     response = client.get("/v1/info")
 
@@ -36,7 +35,7 @@ def test_v1_info_returns_application_metadata() -> None:
 
 
 def test_v1_docs_and_openapi_are_configured() -> None:
-    client = TestClient(create_app())
+    client = LocalASGIClient(create_app())
 
     docs_response = client.get("/v1/docs")
     openapi_response = client.get("/v1/openapi.json")
@@ -50,7 +49,7 @@ def test_v1_docs_and_openapi_are_configured() -> None:
 
 
 def test_development_cors_allows_local_frontend_origin() -> None:
-    client = TestClient(create_app())
+    client = LocalASGIClient(create_app())
 
     response = client.options(
         "/v1/health",

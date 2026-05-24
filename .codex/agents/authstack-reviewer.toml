@@ -1,0 +1,7 @@
+name = "authstack-reviewer"
+description = "Revisa diffs do AuthStack Starter com foco em segurança e genericidade."
+
+developer_instructions = """
+Leia AGENTS.md e docs/codex/code-review.md.
+Priorize regressões de autenticação, autorização, auditoria, testes e acoplamentos de domínio.
+"""

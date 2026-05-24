@@ -1,5 +1,16 @@
-"""Audit trail placeholder for sensitive actions.
+"""Audit event helpers."""
 
-Sensitive operations will record who performed the action, when it happened,
-and the relevant business context. Spec 03 does not implement audit storage yet.
-"""
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class AuditContext:
+    """Metadata captured with auditable backend actions."""
+
+    user_id: str | None = None
+    action: str = ""
+    resource: str = ""
+    resource_id: str | None = None
+    ip_address: str | None = None
+    user_agent: str | None = None
+    details: str | None = None

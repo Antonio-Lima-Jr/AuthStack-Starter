@@ -1,9 +1,9 @@
 <main class="login-shell">
   <section class="login-panel" aria-labelledby="login-title">
     <div class="login-heading">
-      <p class="eyebrow">PDV Distribuidora</p>
-      <h1 id="login-title">Acesso do operador</h1>
-      <p>Login real será feito pelo backend FastAPI.</p>
+      <p class="eyebrow">AuthStack Starter</p>
+      <h1 id="login-title">Acesso seguro</h1>
+      <p>Login feito pelo backend FastAPI com sessão HTTP-only.</p>
     </div>
 
     <form [formGroup]="loginForm" (ngSubmit)="submit()" class="login-form">
@@ -11,7 +11,12 @@
       <input id="username" type="text" formControlName="username" autocomplete="username" />
 
       <label for="password">Senha</label>
-      <input id="password" type="password" formControlName="password" autocomplete="current-password" />
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        autocomplete="current-password"
+      />
 
       @if (showValidation()) {
         <p class="form-error" role="alert">Informe usuário e senha para continuar.</p>

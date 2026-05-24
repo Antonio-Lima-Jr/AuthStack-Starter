@@ -1,0 +1,55 @@
+<main class="tasks-shell">
+  <header class="tasks-header">
+    <div>
+      <p class="eyebrow">Feature de exemplo</p>
+      <h1>Tasks</h1>
+      <p>Demonstra CRUD protegido, RBAC e auditoria no boilerplate.</p>
+    </div>
+    <a routerLink="/">Voltar</a>
+  </header>
+
+  <section class="task-form-panel" aria-labelledby="task-form-title">
+    <h2 id="task-form-title">Nova task</h2>
+    <form [formGroup]="taskForm" (ngSubmit)="createTask()">
+      <label for="title">Título</label>
+      <input id="title" type="text" formControlName="title" />
+
+      <label for="description">Descrição</label>
+      <textarea id="description" formControlName="description" rows="3"></textarea>
+
+      <button type="submit">Adicionar</button>
+    </form>
+  </section>
+
+  <section class="tasks-list" aria-labelledby="tasks-list-title">
+    <div class="section-heading">
+      <h2 id="tasks-list-title">Lista</h2>
+      <span>{{ pendingCount() }} pendente(s)</span>
+    </div>
+
+    @if (loading()) {
+      <p>Carregando tasks...</p>
+    } @else if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    } @else if (tasks().length === 0) {
+      <p>Nenhuma task criada.</p>
+    } @else {
+      <div class="task-items">
+        @for (task of tasks(); track task.id) {
+          <article class="task-card" [class.completed]="task.completed">
+            <button type="button" (click)="toggleTask(task)">
+              {{ task.completed ? 'Reabrir' : 'Concluir' }}
+            </button>
+            <div>
+              <h3>{{ task.title }}</h3>
+              @if (task.description) {
+                <p>{{ task.description }}</p>
+              }
+            </div>
+            <button type="button" class="danger" (click)="deleteTask(task)">Remover</button>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</main>

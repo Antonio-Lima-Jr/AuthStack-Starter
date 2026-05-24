@@ -20,7 +20,8 @@ describe('Login', () => {
         username: 'admin',
         name: 'Admin',
         email: null,
-        roles: ['ADMIN_DONO'],
+        roles: ['ADMIN'],
+        permissions: ['tasks:read', 'tasks:write'],
       }),
     );
 
@@ -32,11 +33,11 @@ describe('Login', () => {
     fixture = TestBed.createComponent(Login);
   });
 
-  it('renders the operator access form without calling Keycloak', () => {
+  it('renders the secure access form without calling Keycloak', () => {
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.textContent).toContain('Acesso do operador');
+    expect(compiled.textContent).toContain('Acesso seguro');
     expect(compiled.textContent).toContain('backend FastAPI');
   });
 

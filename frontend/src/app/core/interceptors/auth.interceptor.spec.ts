@@ -43,8 +43,7 @@ describe('authInterceptor', () => {
 
   it('clears session and redirects on 401', () => {
     const request = new HttpRequest('GET', '/api/v1/auth/me');
-    const next: HttpHandlerFn = () =>
-      throwError(() => new HttpErrorResponse({ status: 401 }));
+    const next: HttpHandlerFn = () => throwError(() => new HttpErrorResponse({ status: 401 }));
 
     TestBed.runInInjectionContext(() => {
       authInterceptor(request, next).subscribe({ error: () => undefined });

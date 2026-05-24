@@ -30,10 +30,8 @@ keycloak-data/
 # Storage local
 storage/backups/*
 storage/logs/*
-storage/prints/*
 !storage/backups/.gitkeep
 !storage/logs/.gitkeep
-!storage/prints/.gitkeep
 
 # IDE
 .idea/

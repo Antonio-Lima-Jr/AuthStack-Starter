@@ -2,7 +2,7 @@
 
 
 class AppError(Exception):
-    """Base exception for expected PDV backend errors."""
+    """Base exception for expected backend errors."""
 
 
 class ConfigurationError(AppError):

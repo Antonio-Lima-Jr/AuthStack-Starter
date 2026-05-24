@@ -1,7 +1,7 @@
 [project]
-name = "pdv-backend"
+name = "authstack-backend"
 version = "0.1.0"
-description = "Backend FastAPI local-first para PDV Distribuidora"
+description = "Backend FastAPI para AuthStack Starter"
 requires-python = ">=3.12"
 dependencies = [
   "alembic",

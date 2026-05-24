@@ -39,19 +39,19 @@ router = APIRouter(prefix="/v1/auth", tags=["auth"])
 
 
 @router.get("/health")
-def health() -> dict[str, str]:
+async def health() -> dict[str, str]:
     return {"module": "auth", "status": "ok"}
 
 
-def get_keycloak_client() -> KeycloakClient:
+async def get_keycloak_client() -> KeycloakClient:
     return KeycloakClient()
 
 
-def get_token_cipher() -> TokenCipher:
+async def get_token_cipher() -> TokenCipher:
     return TokenCipher.from_settings()
 
 
-def get_auth_service(
+async def get_auth_service(
     db: Annotated[Session, Depends(get_db)],
     keycloak: Annotated[KeycloakClient, Depends(get_keycloak_client)],
     token_cipher: Annotated[TokenCipher, Depends(get_token_cipher)],
@@ -59,16 +59,16 @@ def get_auth_service(
     return AuthService(db=db, keycloak=keycloak, token_cipher=token_cipher)
 
 
-def session_cookie(
-    pdv_session_id: Annotated[
-        str | None, Cookie(alias="pdv_session_id")
+async def session_cookie(
+    authstack_session_id: Annotated[
+        str | None, Cookie(alias=settings.auth_session_cookie_name)
     ] = None,
 ) -> str | None:
-    return pdv_session_id
+    return authstack_session_id
 
 
 @router.post("/login", response_model=LoginResponse)
-def login(
+async def login(
     payload: LoginRequest,
     request: Request,
     response: Response,
@@ -104,7 +104,7 @@ def login(
 
 
 @router.get("/me", response_model=AuthenticatedUserResponse)
-def me(
+async def me(
     auth_service: Annotated[AuthService, Depends(get_auth_service)],
     session_id: Annotated[str | None, Depends(session_cookie)],
 ) -> AuthenticatedUserResponse:
@@ -112,7 +112,7 @@ def me(
 
 
 @router.post("/refresh", response_model=MessageResponse)
-def refresh(
+async def refresh(
     auth_service: Annotated[AuthService, Depends(get_auth_service)],
     session_id: Annotated[str | None, Depends(session_cookie)],
 ) -> MessageResponse:
@@ -134,7 +134,7 @@ def refresh(
 
 
 @router.post("/logout", response_model=MessageResponse)
-def logout(
+async def logout(
     response: Response,
     auth_service: Annotated[AuthService, Depends(get_auth_service)],
     session_id: Annotated[str | None, Depends(session_cookie)],
@@ -151,7 +151,7 @@ def logout(
 
 
 @router.get("/protected-check", response_model=ProtectedCheckResponse)
-def protected_check(
+async def protected_check(
     auth_service: Annotated[AuthService, Depends(get_auth_service)],
     session_id: Annotated[str | None, Depends(session_cookie)],
 ) -> ProtectedCheckResponse:
@@ -188,6 +188,4 @@ def _session_http_exception(exc: Exception) -> HTTPException:
         detail = "Sessão revogada."
     else:
         detail = "Sessão inválida."
-    return HTTPException(
-        status_code=status.HTTP_401_UNAUTHORIZED, detail=detail
-    )
+    return HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=detail)

@@ -1,6 +1,6 @@
 """Database infrastructure for the FastAPI backend."""
 
-from collections.abc import Generator
+from collections.abc import AsyncGenerator
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
@@ -16,7 +16,7 @@ engine = create_engine(settings.database_url, pool_pre_ping=True)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
 
-def get_db() -> Generator[Session]:
+async def get_db() -> AsyncGenerator[Session]:
     """Yield one database session per request."""
     db = SessionLocal()
     try:

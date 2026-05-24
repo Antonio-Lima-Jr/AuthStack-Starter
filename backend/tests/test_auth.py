@@ -2,16 +2,16 @@
 
 from datetime import UTC, datetime, timedelta
 
-from fastapi.testclient import TestClient
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.security import TokenCipher
 from app.modules.auth.models import AuthSession
 from app.modules.auth.repository import AuthSessionRepository
+from tests.conftest import LocalASGIClient
 
 
-def login(client: TestClient) -> object:
+def login(client: LocalASGIClient) -> object:
     return client.post(
         "/v1/auth/login",
         json={"username": "admin", "password": "admin123"},
@@ -19,7 +19,7 @@ def login(client: TestClient) -> object:
 
 
 def test_login_creates_http_only_session_cookie_and_never_returns_tokens(
-    client: TestClient,
+    client: LocalASGIClient,
     db_session: Session,
 ) -> None:
     response = login(client)
@@ -27,10 +27,12 @@ def test_login_creates_http_only_session_cookie_and_never_returns_tokens(
     assert response.status_code == 200
     body = response.json()
     assert body["user"]["username"] == "admin"
-    assert body["user"]["roles"] == ["ADMIN_DONO"]
+    assert body["user"]["roles"] == ["ADMIN"]
+    assert "tasks:read" in body["user"]["permissions"]
+    assert "audit:read" in body["user"]["permissions"]
     assert "access_token" not in str(body)
     assert "refresh_token" not in str(body)
-    assert "pdv_session_id=" in response.headers["set-cookie"]
+    assert "authstack_session_id=" in response.headers["set-cookie"]
     assert "HttpOnly" in response.headers["set-cookie"]
 
     session = db_session.scalar(select(AuthSession))
@@ -40,7 +42,7 @@ def test_login_creates_http_only_session_cookie_and_never_returns_tokens(
 
 
 def test_login_with_invalid_credentials_returns_401(
-    client: TestClient,
+    client: LocalASGIClient,
     fake_keycloak: object,
 ) -> None:
     fake_keycloak.invalid_credentials = True
@@ -52,7 +54,7 @@ def test_login_with_invalid_credentials_returns_401(
 
 
 def test_login_with_unavailable_keycloak_returns_503(
-    client: TestClient,
+    client: LocalASGIClient,
     fake_keycloak: object,
 ) -> None:
     fake_keycloak.unavailable = True
@@ -63,7 +65,7 @@ def test_login_with_unavailable_keycloak_returns_503(
     assert response.json() == {"detail": "Serviço de autenticação indisponível."}
 
 
-def test_me_returns_current_user_with_valid_session(client: TestClient) -> None:
+def test_me_returns_current_user_with_valid_session(client: LocalASGIClient) -> None:
     assert login(client).status_code == 200
 
     response = client.get("/v1/auth/me")
@@ -72,7 +74,7 @@ def test_me_returns_current_user_with_valid_session(client: TestClient) -> None:
     assert response.json()["username"] == "admin"
 
 
-def test_me_without_session_returns_401(client: TestClient) -> None:
+def test_me_without_session_returns_401(client: LocalASGIClient) -> None:
     response = client.get("/v1/auth/me")
 
     assert response.status_code == 401
@@ -80,7 +82,7 @@ def test_me_without_session_returns_401(client: TestClient) -> None:
 
 
 def test_me_with_revoked_session_returns_401(
-    client: TestClient,
+    client: LocalASGIClient,
     db_session: Session,
 ) -> None:
     assert login(client).status_code == 200
@@ -96,7 +98,7 @@ def test_me_with_revoked_session_returns_401(
 
 
 def test_me_with_expired_session_returns_401(
-    client: TestClient,
+    client: LocalASGIClient,
     db_session: Session,
 ) -> None:
     assert login(client).status_code == 200
@@ -112,7 +114,7 @@ def test_me_with_expired_session_returns_401(
 
 
 def test_refresh_replaces_encrypted_tokens(
-    client: TestClient,
+    client: LocalASGIClient,
     db_session: Session,
 ) -> None:
     assert login(client).status_code == 200
@@ -129,7 +131,7 @@ def test_refresh_replaces_encrypted_tokens(
 
 
 def test_refresh_with_invalid_refresh_revokes_session(
-    client: TestClient,
+    client: LocalASGIClient,
     db_session: Session,
     fake_keycloak: object,
 ) -> None:
@@ -145,7 +147,7 @@ def test_refresh_with_invalid_refresh_revokes_session(
 
 
 def test_logout_revokes_session_and_removes_cookie(
-    client: TestClient,
+    client: LocalASGIClient,
     db_session: Session,
 ) -> None:
     assert login(client).status_code == 200
@@ -153,21 +155,21 @@ def test_logout_revokes_session_and_removes_cookie(
     response = client.post("/v1/auth/logout")
 
     assert response.status_code == 200
-    assert "pdv_session_id=" in response.headers["set-cookie"]
+    assert "authstack_session_id=" in response.headers["set-cookie"]
     assert "Max-Age=0" in response.headers["set-cookie"]
     session = db_session.scalar(select(AuthSession))
     assert session is not None
     assert session.revoked_at is not None
 
 
-def test_protected_check_requires_session(client: TestClient) -> None:
+def test_protected_check_requires_session(client: LocalASGIClient) -> None:
     response = client.get("/v1/auth/protected-check")
 
     assert response.status_code == 401
 
 
 def test_protected_check_returns_user_for_authenticated_session(
-    client: TestClient,
+    client: LocalASGIClient,
 ) -> None:
     assert login(client).status_code == 200
 

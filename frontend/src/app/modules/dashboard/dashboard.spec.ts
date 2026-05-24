@@ -17,7 +17,8 @@ describe('Dashboard', () => {
       username: 'admin',
       name: 'Admin',
       email: null,
-      roles: ['ADMIN_DONO'],
+      roles: ['ADMIN'],
+      permissions: ['tasks:read', 'tasks:write', 'audit:read'],
     }),
     logout: vi.fn(),
   };
@@ -47,10 +48,10 @@ describe('Dashboard', () => {
     authService.logout.mockReturnValue(of({ message: 'ok' }));
   });
 
-  it('renders the PDV dashboard modules and backend status', async () => {
+  it('renders the AuthStack dashboard modules and backend status', async () => {
     apiService.getInfo.mockReturnValue(
       of({
-        app_name: 'PDV Distribuidora',
+        app_name: 'AuthStack Starter',
         app_env: 'local',
         app_version: '0.1.0',
       }),
@@ -60,9 +61,9 @@ describe('Dashboard', () => {
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.textContent).toContain('PDV Distribuidora de Bebidas');
+    expect(compiled.textContent).toContain('AuthStack Starter');
     expect(compiled.textContent).toContain('Backend conectado');
-    expect(compiled.textContent).toContain('PDV e vendas');
+    expect(compiled.textContent).toContain('Autenticação');
   });
 
   it('shows an explicit backend error state', async () => {

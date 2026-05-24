@@ -1,5 +1,5 @@
 {
-  "name": "PDV Backend",
+  "name": "AuthStack Backend",
   "dockerComposeFile": [
     "../../docker/docker-compose.yml",
     "../../docker/docker-compose.debug.yml"

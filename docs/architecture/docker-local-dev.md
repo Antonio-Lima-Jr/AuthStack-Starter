@@ -1,21 +1,18 @@
-# Docker Local de Desenvolvimento
+# Docker Local
 
-O ambiente local deve ser orquestrado a partir da pasta `docker/`.
+O Compose principal fica em `docker/docker-compose.yml`.
 
-## Arquivos
+Serviços:
 
-- `docker/docker-compose.yml`: Compose principal.
-- `docker/docker-compose.debug.yml`: extensão para debug.
-- `docker/.env`: variáveis reais locais, não versionadas.
-- `docker/.env.example`: exemplo versionado.
+- `nginx`
+- `frontend`
+- `backend`
+- `postgres`
+- `keycloak`
 
-## Serviços Previstos
+Validação:
 
-- PostgreSQL.
-- Keycloak.
-- Backend FastAPI.
-- Frontend Angular.
-- Nginx.
-
-Cada serviço deve declarar explicitamente suas variáveis em `environment`, mesmo
-quando os valores vierem de `docker/.env`.
+```bash
+docker compose -f docker/docker-compose.yml config
+docker compose -f docker/docker-compose.yml up --build
+```

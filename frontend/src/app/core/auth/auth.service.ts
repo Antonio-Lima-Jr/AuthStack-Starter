@@ -2,12 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Observable, catchError, map, of, tap, throwError } from 'rxjs';
 
-import {
-  AuthenticatedUser,
-  LoginRequest,
-  LoginResponse,
-  MessageResponse,
-} from './auth.models';
+import { AuthenticatedUser, LoginRequest, LoginResponse, MessageResponse } from './auth.models';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -23,30 +18,38 @@ export class AuthService {
   }
 
   login(credentials: LoginRequest): Observable<AuthenticatedUser> {
-    return this.http.post<LoginResponse>(`${this.baseUrl}/login`, credentials).pipe(
-      map((response) => response.user),
-      tap((user) => this.currentUser.set(user)),
-    );
+    return this.http
+      .post<LoginResponse>(`${this.baseUrl}/login`, credentials, { withCredentials: true })
+      .pipe(
+        map((response) => response.user),
+        tap((user) => this.currentUser.set(user)),
+      );
   }
 
   logout(): Observable<MessageResponse> {
-    return this.http.post<MessageResponse>(`${this.baseUrl}/logout`, {}).pipe(
-      tap(() => this.clearSession()),
-      catchError((error: unknown) => {
-        this.clearSession();
-        return throwError(() => error);
-      }),
-    );
+    return this.http
+      .post<MessageResponse>(`${this.baseUrl}/logout`, {}, { withCredentials: true })
+      .pipe(
+        tap(() => this.clearSession()),
+        catchError((error: unknown) => {
+          this.clearSession();
+          return throwError(() => error);
+        }),
+      );
   }
 
   me(): Observable<AuthenticatedUser> {
-    return this.http.get<AuthenticatedUser>(`${this.baseUrl}/me`).pipe(
-      tap((user) => this.currentUser.set(user)),
-    );
+    return this.http
+      .get<AuthenticatedUser>(`${this.baseUrl}/me`, { withCredentials: true })
+      .pipe(tap((user) => this.currentUser.set(user)));
   }
 
   refresh(): Observable<MessageResponse> {
-    return this.http.post<MessageResponse>(`${this.baseUrl}/refresh`, {});
+    return this.http.post<MessageResponse>(
+      `${this.baseUrl}/refresh`,
+      {},
+      { withCredentials: true },
+    );
   }
 
   loadSession(): Observable<boolean> {

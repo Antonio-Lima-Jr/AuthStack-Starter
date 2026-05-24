@@ -1,18 +1,17 @@
-# Autenticação Com Keycloak
+# Autenticação com Keycloak
 
-O projeto usa Keycloak local, mas a integração deve ser feita pelo backend.
-
-## Regra Principal
+Fluxo obrigatório:
 
 ```text
 Angular -> FastAPI -> Keycloak
 ```
 
-O Angular não deve chamar Keycloak diretamente nem armazenar tokens sensíveis em
-`localStorage`.
+O backend usa grant de credenciais no Keycloak local para autenticar o usuário,
+cria uma sessão local e envia apenas o cookie `authstack_session_id`.
 
-## Responsabilidades
+Endpoints:
 
-- Angular: envia credenciais e solicita sessão ao backend.
-- FastAPI: conversa com Keycloak, valida sessão e aplica autorização.
-- Keycloak: gerencia identidades, credenciais e dados de autenticação.
+- `POST /api/v1/auth/login`
+- `GET /api/v1/auth/me`
+- `POST /api/v1/auth/refresh`
+- `POST /api/v1/auth/logout`

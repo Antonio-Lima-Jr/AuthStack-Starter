@@ -1,18 +1,20 @@
-# Permissões
+# RBAC e Auditoria
 
-A autorização sensível pertence ao backend.
+Roles iniciais:
 
-## Regras
+- `ADMIN`
+- `USER`
 
-- O frontend pode esconder botões ou menus por permissão para melhorar a UX.
-- O frontend não pode ser a fonte da verdade de autorização.
-- Toda ação sensível deve ser validada pelo backend.
-- Ações sensíveis devem gerar auditoria quando forem implementadas.
+Permissões iniciais:
 
-## Exemplos de Ações Sensíveis
+- `tasks:read`
+- `tasks:write`
+- `audit:read`
+- `users:read`
+- `roles:read`
 
-- Abrir ou fechar caixa.
-- Cancelar venda.
-- Alterar estoque.
-- Alterar usuários, cargos e permissões.
-- Executar backup ou restore.
+O backend aplica permissões em dependencies/services. A UI pode apenas usar as
+permissões como dica visual.
+
+A auditoria registra eventos como login, logout, refresh, acessos negados e
+ações no módulo exemplo `tasks`.

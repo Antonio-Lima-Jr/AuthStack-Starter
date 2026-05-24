@@ -1,1 +1,0 @@
-"""Fiscal provider contract placeholder."""

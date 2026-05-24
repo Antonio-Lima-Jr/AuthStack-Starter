@@ -29,9 +29,7 @@ export class Login {
       validators: [Validators.required],
     }),
   });
-  protected readonly showValidation = computed(
-    () => this.submitted() && this.loginForm.invalid,
-  );
+  protected readonly showValidation = computed(() => this.submitted() && this.loginForm.invalid);
 
   protected submit(): void {
     this.submitted.set(true);

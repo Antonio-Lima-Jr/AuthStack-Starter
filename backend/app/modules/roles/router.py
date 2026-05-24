@@ -6,5 +6,5 @@ router = APIRouter(prefix="/v1/roles", tags=["roles"])
 
 
 @router.get("/health")
-def health() -> dict[str, str]:
+async def health() -> dict[str, str]:
     return {"module": "roles", "status": "ok"}

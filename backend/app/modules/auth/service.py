@@ -9,6 +9,7 @@ from datetime import UTC, datetime, timedelta
 from cryptography.fernet import InvalidToken
 from sqlalchemy.orm import Session
 
+from app.core.audit import AuditContext
 from app.core.config import settings
 from app.core.keycloak import (
     InvalidCredentialsError,
@@ -17,7 +18,9 @@ from app.core.keycloak import (
     KeycloakTokenSet,
     KeycloakUnavailableError,
 )
+from app.core.permissions import permissions_for_roles
 from app.core.security import TokenCipher
+from app.modules.audit.repository import AuditRepository
 from app.modules.auth.models import AuthSession
 from app.modules.auth.repository import AuthSessionRepository
 from app.modules.auth.schemas import LoginRequest
@@ -70,6 +73,7 @@ class AuthService:
         self.token_cipher = token_cipher
         self.sessions = AuthSessionRepository(db)
         self.users = UserRepository(db)
+        self.audit = AuditRepository(db)
 
     def login(
         self,
@@ -87,6 +91,16 @@ class AuthService:
         user = self.users.sync_from_keycloak(identity)
         session = self._build_session(user, tokens, metadata)
         self.sessions.create_session(session)
+        self.audit.record(
+            AuditContext(
+                user_id=user.id,
+                action="login",
+                resource="auth_sessions",
+                resource_id=session.id,
+                ip_address=metadata.ip_address,
+                user_agent=metadata.user_agent,
+            ),
+        )
         self.db.commit()
         self.db.refresh(session)
         self.db.refresh(user)
@@ -123,6 +137,14 @@ class AuthService:
     def refresh_session(self, session_id: str | None) -> None:
         session = self.get_current_session(session_id)
         self._refresh_tokens(session)
+        self.audit.record(
+            AuditContext(
+                user_id=session.user_id,
+                action="session_refreshed",
+                resource="auth_sessions",
+                resource_id=session.id,
+            ),
+        )
         self.db.commit()
 
     def logout(self, session_id: str | None) -> None:
@@ -149,6 +171,14 @@ class AuthService:
                 keycloak_logout_failed = True
             _ = keycloak_logout_failed
             self.sessions.revoke_session(session)
+            self.audit.record(
+                AuditContext(
+                    user_id=session.user_id,
+                    action="logout",
+                    resource="auth_sessions",
+                    resource_id=session.id,
+                ),
+            )
             self.db.commit()
 
     def _build_session(
@@ -165,8 +195,7 @@ class AuthService:
             refresh_token_encrypted=self.token_cipher.encrypt(tokens.refresh_token),
             id_token_encrypted=self._encrypt_optional(tokens.id_token),
             access_token_expires_at=now + timedelta(seconds=tokens.expires_in),
-            refresh_token_expires_at=now
-            + timedelta(seconds=tokens.refresh_expires_in),
+            refresh_token_expires_at=now + timedelta(seconds=tokens.refresh_expires_in),
             session_expires_at=now
             + timedelta(minutes=settings.auth_session_ttl_minutes),
             user_agent=metadata.user_agent,
@@ -201,8 +230,7 @@ class AuthService:
             refresh_token_encrypted=self.token_cipher.encrypt(tokens.refresh_token),
             id_token_encrypted=self._encrypt_optional(tokens.id_token),
             access_token_expires_at=now + timedelta(seconds=tokens.expires_in),
-            refresh_token_expires_at=now
-            + timedelta(seconds=tokens.refresh_expires_in),
+            refresh_token_expires_at=now + timedelta(seconds=tokens.refresh_expires_in),
         )
 
     def _ensure_session_valid(self, session: AuthSession) -> None:
@@ -219,13 +247,15 @@ class AuthService:
         return self.token_cipher.encrypt(token)
 
     def _user_response(self, user: User) -> AuthenticatedUserResponse:
+        roles = self._roles_from_user(user)
         return AuthenticatedUserResponse(
             id=user.id,
             keycloak_subject=user.keycloak_subject,
             username=user.username,
             name=user.name,
             email=user.email,
-            roles=self._roles_from_user(user),
+            roles=roles,
+            permissions=permissions_for_roles(roles),
         )
 
     @staticmethod

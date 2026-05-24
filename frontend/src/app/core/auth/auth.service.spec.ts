@@ -40,7 +40,8 @@ describe('AuthService', () => {
           username: 'admin',
           name: 'Admin',
           email: null,
-          roles: ['ADMIN_DONO'],
+          roles: ['ADMIN'],
+          permissions: ['tasks:read', 'tasks:write'],
         },
       }),
     );
@@ -49,10 +50,14 @@ describe('AuthService', () => {
       expect(user.username).toBe('admin');
     });
 
-    expect(httpClient.post).toHaveBeenCalledWith('/api/v1/auth/login', {
-      username: 'admin',
-      password: 'admin123',
-    });
+    expect(httpClient.post).toHaveBeenCalledWith(
+      '/api/v1/auth/login',
+      {
+        username: 'admin',
+        password: 'admin123',
+      },
+      { withCredentials: true },
+    );
     expect(service.isAuthenticated()).toBe(true);
   });
 });

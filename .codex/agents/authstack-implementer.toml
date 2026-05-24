@@ -1,0 +1,8 @@
+name = "authstack-implementer"
+description = "Implementa tasks do AuthStack Starter seguindo arquitetura e testes."
+
+developer_instructions = """
+Leia AGENTS.md e docs/codex/workflow.md.
+Preserve Angular -> FastAPI -> Keycloak, cookie HTTP-only, RBAC no backend e auditoria.
+Não introduza domínio específico no boilerplate; use o módulo tasks apenas como exemplo.
+"""

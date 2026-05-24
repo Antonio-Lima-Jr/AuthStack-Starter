@@ -10,6 +10,7 @@ from sqlalchemy import Boolean, DateTime, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
+from app.modules.roles.models import Role
 
 if TYPE_CHECKING:
     from app.modules.auth.models import AuthSession
@@ -25,9 +26,7 @@ class User(Base):
         primary_key=True,
         default=lambda: str(uuid4()),
     )
-    keycloak_subject: Mapped[str] = mapped_column(
-        String(255), unique=True, index=True
-    )
+    keycloak_subject: Mapped[str] = mapped_column(String(255), unique=True, index=True)
     username: Mapped[str] = mapped_column(String(150), unique=True, index=True)
     name: Mapped[str | None] = mapped_column(String(255), nullable=True)
     email: Mapped[str | None] = mapped_column(String(255), nullable=True)
@@ -46,4 +45,9 @@ class User(Base):
     auth_sessions: Mapped[list[AuthSession]] = relationship(
         "AuthSession",
         back_populates="user",
+    )
+    roles: Mapped[list[Role]] = relationship(
+        "Role",
+        secondary="user_roles",
+        back_populates="users",
     )

@@ -10,14 +10,14 @@ project_root_markers = [".git"]
 # O AGENTS.md continua sendo a instrução principal do repositório.
 
 [project]
-name = "pdv-distribuidora-bebidas"
+name = "authstack-starter"
 language = "pt-BR"
 backend = "FastAPI"
 frontend = "Angular"
 database = "PostgreSQL"
 auth = "Keycloak"
 proxy = "Nginx"
-runtime = "Docker Compose local-first"
+runtime = "Docker Compose"
 
 [paths]
 agents_file = "AGENTS.md"
@@ -37,7 +37,7 @@ read_specs_before_implementation = true
 read_tasks_before_implementation = true
 run_tests_when_available = true
 review_diff_before_finish = true
-do_not_implement_v2_by_default = true
+keep_boilerplate_generic = true
 
 [architecture]
 backend_is_source_of_truth = true
@@ -45,9 +45,7 @@ frontend_must_not_call_keycloak = true
 auth_flow = "Angular -> FastAPI -> Keycloak"
 authorization_must_be_backend_side = true
 audit_sensitive_actions = true
-fiscal_provider_is_pluggable = true
-printing_is_decoupled_from_sale = true
-local_first = true
+keep_examples_replaceable = true
 
 [commands.backend]
 test = "cd backend && pytest"

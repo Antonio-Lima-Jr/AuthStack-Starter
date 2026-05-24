@@ -1,8 +1,8 @@
 <main class="dashboard-shell">
   <header class="topbar">
     <div>
-      <p class="eyebrow">PDV local-first</p>
-      <h1>PDV Distribuidora de Bebidas</h1>
+      <p class="eyebrow">SaaS starter</p>
+      <h1>AuthStack Starter</h1>
     </div>
     <div class="user-actions">
       @if (user(); as currentUser) {
@@ -33,8 +33,8 @@
 
   <section class="module-section" aria-labelledby="modules-title">
     <div class="section-heading">
-      <h2 id="modules-title">Módulos da V1</h2>
-      <p>Base inicial para evoluir venda, caixa, estoque e operação local.</p>
+      <h2 id="modules-title">Base do boilerplate</h2>
+      <p>Autenticação, autorização, auditoria e uma feature de exemplo.</p>
     </div>
 
     <div class="module-grid">
@@ -44,11 +44,13 @@
             <h3>{{ module.name }}</h3>
             <p>{{ module.description }}</p>
           </div>
-          <span [class.ready-badge]="module.status === 'base'">
-            {{ module.status === 'base' ? 'Base' : 'Próximo' }}
+          <span [class.ready-badge]="module.status === 'ready'">
+            {{ module.status === 'ready' ? 'Pronto' : 'Exemplo' }}
           </span>
         </article>
       }
     </div>
+
+    <a routerLink="/tasks" class="tasks-link">Abrir exemplo Tasks</a>
   </section>
 </main>

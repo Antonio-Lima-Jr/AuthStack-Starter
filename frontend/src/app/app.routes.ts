@@ -7,15 +7,18 @@ import { authGuard } from './core/guards/auth.guard';
 export const routes: Routes = [
   {
     path: 'login',
-    loadComponent: () =>
-      import('./modules/login/login').then((module) => module.Login),
+    loadComponent: () => import('./modules/login/login').then((module) => module.Login),
   },
   {
     path: '',
-    loadComponent: () =>
-      import('./modules/dashboard/dashboard').then((module) => module.Dashboard),
+    loadComponent: () => import('./modules/dashboard/dashboard').then((module) => module.Dashboard),
     canActivate: [authGuard],
     pathMatch: 'full',
+  },
+  {
+    path: 'tasks',
+    loadComponent: () => import('./modules/tasks/tasks').then((module) => module.Tasks),
+    canActivate: [authGuard],
   },
   {
     path: '**',

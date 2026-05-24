@@ -18,7 +18,7 @@ services:
       - frontend
       - keycloak
     networks:
-      - pdv_network
+      - authstack_network
 
   backend:
     build:
@@ -26,7 +26,7 @@ services:
       dockerfile: docker/backend/Dockerfile
     environment:
       APP_ENV: ${APP_ENV:-local}
-      APP_NAME: ${APP_NAME:-PDV Distribuidora}
+      APP_NAME: ${APP_NAME:-AuthStack Starter}
       APP_VERSION: ${APP_VERSION:-0.1.0}
       BACKEND_HOST: ${BACKEND_HOST:-backend}
       BACKEND_PORT: ${BACKEND_PORT:-18080}
@@ -34,23 +34,21 @@ services:
       BACKEND_WORKERS: ${BACKEND_WORKERS:-4}
       POSTGRES_HOST: ${POSTGRES_HOST:-postgres}
       POSTGRES_PORT: ${POSTGRES_PORT:-5432}
-      POSTGRES_DB: ${POSTGRES_DB:-pdv}
-      POSTGRES_USER: ${POSTGRES_USER:-pdv_user}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pdv_password}
+      POSTGRES_DB: ${POSTGRES_DB:-authstack}
+      POSTGRES_USER: ${POSTGRES_USER:-authstack_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-authstack_password}
       KEYCLOAK_HOST: ${KEYCLOAK_HOST:-keycloak}
       KEYCLOAK_PORT: ${KEYCLOAK_PORT:-8080}
       KEYCLOAK_BASE_URL: ${KEYCLOAK_BASE_URL:-http://keycloak:8080/auth}
-      KEYCLOAK_REALM: ${KEYCLOAK_REALM:-pdv-distribuidora}
-      KEYCLOAK_CLIENT_ID: ${KEYCLOAK_CLIENT_ID:-pdv-backend}
+      KEYCLOAK_REALM: ${KEYCLOAK_REALM:-authstack}
+      KEYCLOAK_CLIENT_ID: ${KEYCLOAK_CLIENT_ID:-authstack-backend}
       KEYCLOAK_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:-change-me}
-      AUTH_SESSION_COOKIE_NAME: ${AUTH_SESSION_COOKIE_NAME:-pdv_session_id}
+      AUTH_SESSION_COOKIE_NAME: ${AUTH_SESSION_COOKIE_NAME:-authstack_session_id}
       AUTH_SESSION_COOKIE_SECURE: ${AUTH_SESSION_COOKIE_SECURE:-false}
       AUTH_SESSION_COOKIE_SAMESITE: ${AUTH_SESSION_COOKIE_SAMESITE:-lax}
       AUTH_SESSION_TTL_MINUTES: ${AUTH_SESSION_TTL_MINUTES:-480}
       AUTH_TOKEN_ENCRYPTION_KEY: ${AUTH_TOKEN_ENCRYPTION_KEY:-change-me-local-token-key}
-      BACKUP_DIR: ${BACKUP_DIR:-/app/storage/backups}
       LOG_DIR: ${LOG_DIR:-/app/storage/logs}
-      PRINT_DIR: ${PRINT_DIR:-/app/storage/prints}
     depends_on:
       postgres:
         condition: service_healthy
@@ -62,7 +60,7 @@ services:
       timeout: 5s
       retries: 10
     networks:
-      - pdv_network
+      - authstack_network
 
   frontend:
     build:
@@ -79,14 +77,14 @@ services:
       timeout: 5s
       retries: 10
     networks:
-      - pdv_network
+      - authstack_network
 
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-pdv}
-      POSTGRES_USER: ${POSTGRES_USER:-pdv_user}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pdv_password}
+      POSTGRES_DB: ${POSTGRES_DB:-authstack}
+      POSTGRES_USER: ${POSTGRES_USER:-authstack_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-authstack_password}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
@@ -98,7 +96,7 @@ services:
       timeout: 5s
       retries: 10
     networks:
-      - pdv_network
+      - authstack_network
 
   keycloak:
     image: quay.io/keycloak/keycloak:25.0
@@ -108,8 +106,8 @@ services:
       KC_DB_URL_HOST: ${POSTGRES_HOST:-postgres}
       KC_DB_URL_PORT: ${POSTGRES_PORT:-5432}
       KC_DB_URL_DATABASE: ${KEYCLOAK_DB:-keycloak}
-      KC_DB_USERNAME: ${POSTGRES_USER:-pdv_user}
-      KC_DB_PASSWORD: ${POSTGRES_PASSWORD:-pdv_password}
+      KC_DB_USERNAME: ${POSTGRES_USER:-authstack_user}
+      KC_DB_PASSWORD: ${POSTGRES_PASSWORD:-authstack_password}
       KC_HTTP_RELATIVE_PATH: /auth
       KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN:-admin}
       KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
@@ -124,10 +122,10 @@ services:
       timeout: 5s
       retries: 20
     networks:
-      - pdv_network
+      - authstack_network
 
 networks:
-  pdv_network:
+  authstack_network:
     driver: bridge
 
 volumes:
